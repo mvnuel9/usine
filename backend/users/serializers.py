@@ -17,6 +17,7 @@ class UserSerializer(serializers.ModelSerializer):
         # POURQUOI : on liste les champs un par un au lieu de tout afficher, pour ne pas exposer par erreur un champ sensible ajouté plus tard
         fields = ['id', 'email', 'username', 'role']
         # dit que tous ces champs sont en lecture seule
+        # POURQUOI : on ne veut pas que ce serializer soit utilisé pour créer ou modifier un utilisateur, seulement pour le lire
         read_only_fields = fields
 
 
