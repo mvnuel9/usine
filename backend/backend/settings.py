@@ -10,6 +10,8 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/6.1/ref/settings/
 """
 
+# importe timedelta pour exprimer des durées (utilisé pour la durée de vie des tokens)
+from datetime import timedelta
 from pathlib import Path
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
@@ -37,6 +39,10 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+
+    # ajoute DRF (pour créer l'API) et simplejwt (pour les tokens de connexion) aux applications
+    'rest_framework',
+    'rest_framework_simplejwt',
 
     'users',
 ]
@@ -82,6 +88,32 @@ DATABASES = {
 }
 
 
+# dit à Django d'utiliser notre table users.User à la place de l'utilisateur par défaut
+AUTH_USER_MODEL = 'users.User'
+
+# configure DRF
+REST_FRAMEWORK = {
+    # dit que l'identification se fait par token JWT
+    'DEFAULT_AUTHENTICATION_CLASSES': (
+        'rest_framework_simplejwt.authentication.JWTAuthentication',
+    ),
+    # dit que, par défaut, toute vue exige d'être connecté
+    # POURQUOI : l'API est fermée par défaut ; une vue ne devient publique que si on le décide explicitement, donc un oubli ne crée pas de faille
+    'DEFAULT_PERMISSION_CLASSES': (
+        'rest_framework.permissions.IsAuthenticated',
+    ),
+}
+
+# configure les tokens JWT
+SIMPLE_JWT = {
+    # dit que le token d'accès expire au bout de 30 minutes
+    # POURQUOI : un token court limite les dégâts s'il est volé ; le token de renouvellement évite de se reconnecter toutes les 30 minutes
+    'ACCESS_TOKEN_LIFETIME': timedelta(minutes=30),
+    # dit que le token de renouvellement expire au bout de 7 jours
+    'REFRESH_TOKEN_LIFETIME': timedelta(days=7),
+}
+
+
 # Password validation
 # https://docs.djangoproject.com/en/6.1/ref/settings/#auth-password-validators
 
@@ -104,7 +136,8 @@ AUTH_PASSWORD_VALIDATORS = [
 # Internationalization
 # https://docs.djangoproject.com/en/6.1/topics/i18n/
 
-LANGUAGE_CODE = 'en-us'
+# dit que la langue du projet est le français
+LANGUAGE_CODE = 'fr-fr'
 
 TIME_ZONE = 'UTC'
 
