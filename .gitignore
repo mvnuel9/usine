@@ -2,3 +2,6 @@
 .env
 .agents
 *.md
+pucette/
+venv/
+env/
