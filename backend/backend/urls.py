@@ -21,4 +21,8 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     # dit que toutes les routes de l'app users commencent par /api/
     path('api/', include('users.urls')),
+    # dit que toutes les routes de l'app atelier commencent aussi par /api/
+    path('api/', include('atelier.urls')),
+    # dit que toutes les routes de l'app equipe commencent aussi par /api/
+    path('api/', include('equipe.urls')),
 ]

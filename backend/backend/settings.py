@@ -46,6 +46,8 @@ INSTALLED_APPS = [
 
     'users',
     'atelier',
+    # ajoute l'application equipe (équipes et opérateurs)
+    'equipe',
 ]
 
 MIDDLEWARE = [
