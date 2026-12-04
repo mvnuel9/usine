@@ -42,13 +42,33 @@ class AtelierTests(APITestCase):
         self.assertEqual(self.client.patch(f'/api/ateliers/{self.at1.id}/', {'libelle': 'X'}).status_code, 403)
         self.assertEqual(self.client.delete(f'/api/lignes/{self.ligne1.id}/').status_code, 403)
 
-    # vérifie que seul l'admin crée un atelier
-    def test_only_admin_creates_atelier(self):
+    # vérifie que l'admin et le responsable d'atelier peuvent créer un atelier, mais pas les autres rôles
+    def test_who_creates_atelier(self):
         data = {'numero': 3, 'libelle': 'Soudure', 'responsable': self.r1.id}
-        self.login('r1@x.com')
+        self.login('o@x.com')
         self.assertEqual(self.client.post('/api/ateliers/', data).status_code, 403)
         self.login('a@x.com')
         self.assertEqual(self.client.post('/api/ateliers/', data).status_code, 201)
+
+    # vérifie qu'un responsable crée un atelier à son nom, sans pouvoir en nommer un autre responsable
+    def test_resp_creates_atelier_for_himself(self):
+        self.login('r1@x.com')
+        r = self.client.post('/api/ateliers/', {'numero': 5, 'libelle': 'Test'})
+        self.assertEqual(r.status_code, 201)
+        self.assertEqual(Atelier.objects.get(numero=5).responsable, self.r1)
+        r = self.client.post('/api/ateliers/', {'numero': 6, 'libelle': 'T', 'responsable': self.r2.id})
+        self.assertEqual(r.status_code, 400)
+
+    # vérifie qu'un admin doit préciser le responsable à la création
+    def test_admin_must_give_responsable(self):
+        self.login('a@x.com')
+        self.assertEqual(self.client.post('/api/ateliers/', {'numero': 7, 'libelle': 'T'}).status_code, 400)
+
+    # vérifie qu'un responsable supprime son atelier (sans lignes) mais pas celui d'un autre
+    def test_resp_deletes_only_own_atelier(self):
+        self.login('r2@x.com')
+        self.assertEqual(self.client.delete(f'/api/ateliers/{self.at1.id}/').status_code, 403)
+        self.assertEqual(self.client.delete(f'/api/ateliers/{self.at2.id}/').status_code, 204)
 
     # vérifie qu'on ne peut pas désigner un opérateur comme responsable
     def test_responsable_must_have_role(self):

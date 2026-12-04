@@ -4,7 +4,7 @@ from rest_framework import viewsets
 # importe le mixin qui transforme l'erreur de suppression protégée en message clair
 from backend.mixins import ProtectedDeleteMixin
 # importe les permissions de l'application users et de l'application atelier
-from users.permissions import IsAdmin, IsStaffProduction
+from users.permissions import IsStaffProduction
 from .models import Atelier, Ligne
 from .permissions import IsAdminOrOwnerRespAtelier
 from .serializers import AtelierSerializer, LigneSerializer
@@ -18,14 +18,9 @@ class AtelierViewSet(ProtectedDeleteMixin, viewsets.ModelViewSet):
     # dit quel serializer elle utilise
     serializer_class = AtelierSerializer
 
-    # crée une méthode qui choisit les permissions selon l'action demandée
-    def get_permissions(self):
-        # POURQUOI : créer ou supprimer un atelier engage toute l'usine, donc seul l'admin le peut
-        # pour une création ou une suppression, exige le rôle admin
-        if self.action in ('create', 'destroy'):
-            return [IsAdmin()]
-        # pour la lecture et la modification, exige d'être admin ou responsable de cet atelier
-        return [IsStaffProduction(), IsAdminOrOwnerRespAtelier()]
+    # POURQUOI : le diagramme « Gestion des ateliers » donne au responsable d'atelier les cas ajouter, modifier et supprimer un atelier ; la permission vérifie qu'il ne touche qu'au sien (l'admin garde tous les droits)
+    # dit que les permissions sont : être du personnel de l'usine, puis être admin ou responsable de l'atelier concerné
+    permission_classes = [IsStaffProduction, IsAdminOrOwnerRespAtelier]
 
 
 # crée une vue qui s'appelle LigneViewSet et qui gère les lignes de fabrication

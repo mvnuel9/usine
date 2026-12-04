@@ -63,12 +63,16 @@ class User(AbstractUser):
     RESP_EQUIPE = 'responsable_equipe'
     # crée une constante pour le rôle opérateur, dont la valeur stockée est 'operateur'
     OPERATEUR = 'operateur'
+    # POURQUOI : le diagramme « Gestion d'approvisionnement des pièces » montre un acteur « Gestionnaire des stocks » qui enregistre les achats et suit le stock ; il n'est ni un responsable ni un opérateur, donc il a son propre rôle
+    # crée une constante pour le rôle gestionnaire des stocks, dont la valeur stockée est 'gestionnaire_stock'
+    GESTIONNAIRE = 'gestionnaire_stock'
     # crée la liste des choix possibles pour le rôle, sous la forme (valeur stockée, texte affiché)
     ROLES = [
         (ADMIN, 'Administrateur'),
         (RESP_ATELIER, "Responsable d'atelier"),
         (RESP_EQUIPE, "Responsable d'équipe"),
         (OPERATEUR, 'Opérateur'),
+        (GESTIONNAIRE, 'Gestionnaire des stocks'),
     ]
 
     # POURQUOI : un UUID plutôt qu'un numéro (1, 2, 3...) car on ne peut pas deviner l'id d'un autre compte en changeant le chiffre dans l'URL

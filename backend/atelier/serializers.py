@@ -14,6 +14,8 @@ class AtelierSerializer(serializers.ModelSerializer):
         model = Atelier
         # dit quels champs sont affichés et acceptés
         fields = ['id', 'numero', 'libelle', 'responsable']
+        # dit que le champ responsable peut être absent de la requête (il est alors rempli dans validate)
+        extra_kwargs = {'responsable': {'required': False}}
 
     # crée une méthode qui vérifie le champ responsable
     def validate_responsable(self, value):
@@ -28,11 +30,23 @@ class AtelierSerializer(serializers.ModelSerializer):
     def validate(self, attrs):
         # récupère l'utilisateur qui fait la requête
         user = self.context['request'].user
-        # POURQUOI : un responsable d'atelier peut modifier son atelier mais pas le céder à quelqu'un d'autre ; seul l'admin nomme les responsables
-        # si ce n'est pas un admin et qu'il essaie de changer le responsable, renvoie une erreur
-        if self.instance and 'responsable' in attrs and user.role != User.ADMIN \
-                and attrs['responsable'] != self.instance.responsable:
-            raise serializers.ValidationError({'responsable': "Seul un admin peut changer le responsable."})
+        # si c'est un admin
+        if user.role == User.ADMIN:
+            # POURQUOI : à la création, l'admin doit dire qui sera responsable, sinon l'atelier n'aurait personne alors que l'énoncé en exige un
+            # si c'est une création sans responsable, renvoie une erreur
+            if not self.instance and 'responsable' not in attrs:
+                raise serializers.ValidationError({'responsable': "Ce champ est obligatoire."})
+        # sinon (responsable d'atelier)
+        else:
+            # cherche le responsable autorisé : celui de l'atelier existant, ou lui-même s'il crée un atelier
+            autorise = self.instance.responsable if self.instance else user
+            # POURQUOI : un responsable crée et modifie ses propres ateliers mais ne peut ni en nommer un autre ni céder le sien ; seul l'admin nomme les responsables
+            # si le responsable envoyé n'est pas le responsable autorisé, renvoie une erreur
+            if 'responsable' in attrs and attrs['responsable'] != autorise:
+                raise serializers.ValidationError({'responsable': "Seul un admin peut changer le responsable."})
+            # POURQUOI : à la création, le responsable d'atelier n'a pas à se désigner lui-même, on le fait pour lui
+            # à la création, place le responsable connecté comme responsable de l'atelier
+            attrs.setdefault('responsable', autorise)
         # renvoie les données validées
         return attrs
 

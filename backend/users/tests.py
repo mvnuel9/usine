@@ -45,7 +45,7 @@ class AuthTests(APITestCase):
 
     # vérifie que seul l'admin accède à la gestion des comptes (les autres rôles reçoivent 403)
     def test_user_management_admin_only(self):
-        for role in (User.OPERATEUR, User.RESP_ATELIER, User.RESP_EQUIPE):
+        for role in (User.OPERATEUR, User.RESP_ATELIER, User.RESP_EQUIPE, User.GESTIONNAIRE):
             User.objects.filter(pk=self.op.pk).update(role=role)
             self.login('o@x.com')
             self.assertEqual(self.client.get('/api/users/').status_code, 403)

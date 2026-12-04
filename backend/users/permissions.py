@@ -43,6 +43,12 @@ class IsRespEquipe(HasRole):
     roles = (User.RESP_EQUIPE,)
 
 
+# crée une permission IsGestionnaire qui hérite de HasRole
+class IsGestionnaire(HasRole):
+    # autorise uniquement le rôle gestionnaire des stocks
+    roles = (User.GESTIONNAIRE,)
+
+
 # crée une permission IsManager qui hérite de HasRole
 class IsManager(HasRole):
     # autorise l'admin et les deux responsables
@@ -53,7 +59,7 @@ class IsManager(HasRole):
 # crée une permission IsStaffProduction qui hérite de HasRole
 class IsStaffProduction(HasRole):
     # autorise tous les rôles du personnel de l'usine
-    roles = (User.ADMIN, User.RESP_ATELIER, User.RESP_EQUIPE, User.OPERATEUR)
+    roles = (User.ADMIN, User.RESP_ATELIER, User.RESP_EQUIPE, User.OPERATEUR, User.GESTIONNAIRE)
 
 
 # crée une permission IsAdminOrReadOnly qui hérite de BasePermission
