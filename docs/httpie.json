@@ -1,0 +1,2866 @@
+{
+  "meta": {
+    "format": "httpie",
+    "version": "1.0.0",
+    "contentType": "collection",
+    "schema": "https://schema.httpie.io/1.0.0.json",
+    "docs": "https://httpie.io/r/help/export-import-data",
+    "source": "HTTPie for Web"
+  },
+  "entry": {
+    "name": "API Gestion d'usine",
+    "auth": {
+      "type": "none"
+    },
+    "requests": [
+      {
+        "name": "[Authentification] Se connecter",
+        "method": "POST",
+        "url": "http://localhost:8000/api/auth/login/",
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json",
+            "enabled": true
+          }
+        ],
+        "queryParams": [],
+        "pathParams": [],
+        "auth": {
+          "type": "none"
+        },
+        "body": {
+          "type": "text",
+          "text": {
+            "format": "application/json",
+            "value": "{\n  \"email\": \"jean@usine.sn\",\n  \"password\": \"Str0ng-pass-123\"\n}"
+          }
+        }
+      },
+      {
+        "name": "[Authentification] Voir mon profil",
+        "method": "GET",
+        "url": "http://localhost:8000/api/auth/me/",
+        "headers": [
+          {
+            "name": "Authorization",
+            "value": "Bearer COLLER_LE_TOKEN_ICI",
+            "enabled": true
+          }
+        ],
+        "queryParams": [],
+        "pathParams": [],
+        "auth": {
+          "type": "none"
+        },
+        "body": {
+          "type": "none"
+        }
+      },
+      {
+        "name": "[Authentification] Remplacer mon profil",
+        "method": "PUT",
+        "url": "http://localhost:8000/api/auth/me/",
+        "headers": [
+          {
+            "name": "Authorization",
+            "value": "Bearer COLLER_LE_TOKEN_ICI",
+            "enabled": true
+          },
+          {
+            "name": "Content-Type",
+            "value": "application/json",
+            "enabled": true
+          }
+        ],
+        "queryParams": [],
+        "pathParams": [],
+        "auth": {
+          "type": "none"
+        },
+        "body": {
+          "type": "text",
+          "text": {
+            "format": "application/json",
+            "value": "{\n  \"email\": \"jean@usine.sn\",\n  \"username\": \"jean\"\n}"
+          }
+        }
+      },
+      {
+        "name": "[Authentification] Modifier mon profil",
+        "method": "PATCH",
+        "url": "http://localhost:8000/api/auth/me/",
+        "headers": [
+          {
+            "name": "Authorization",
+            "value": "Bearer COLLER_LE_TOKEN_ICI",
+            "enabled": true
+          },
+          {
+            "name": "Content-Type",
+            "value": "application/json",
+            "enabled": true
+          }
+        ],
+        "queryParams": [],
+        "pathParams": [],
+        "auth": {
+          "type": "none"
+        },
+        "body": {
+          "type": "text",
+          "text": {
+            "format": "application/json",
+            "value": "{\n  \"email\": \"jean@usine.sn\",\n  \"username\": \"jean\"\n}"
+          }
+        }
+      },
+      {
+        "name": "[Authentification] Changer mon mot de passe",
+        "method": "POST",
+        "url": "http://localhost:8000/api/auth/password/",
+        "headers": [
+          {
+            "name": "Authorization",
+            "value": "Bearer COLLER_LE_TOKEN_ICI",
+            "enabled": true
+          },
+          {
+            "name": "Content-Type",
+            "value": "application/json",
+            "enabled": true
+          }
+        ],
+        "queryParams": [],
+        "pathParams": [],
+        "auth": {
+          "type": "none"
+        },
+        "body": {
+          "type": "text",
+          "text": {
+            "format": "application/json",
+            "value": "{\n  \"old_password\": \"Str0ng-pass-123\",\n  \"new_password\": \"Another-pass-456\"\n}"
+          }
+        }
+      },
+      {
+        "name": "[Authentification] Renouveler le token d'accès",
+        "method": "POST",
+        "url": "http://localhost:8000/api/auth/refresh/",
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json",
+            "enabled": true
+          }
+        ],
+        "queryParams": [],
+        "pathParams": [],
+        "auth": {
+          "type": "none"
+        },
+        "body": {
+          "type": "text",
+          "text": {
+            "format": "application/json",
+            "value": "{\n  \"refresh\": \"eyJ...\"\n}"
+          }
+        }
+      },
+      {
+        "name": "[Comptes] Lister les comptes",
+        "method": "GET",
+        "url": "http://localhost:8000/api/users/",
+        "headers": [
+          {
+            "name": "Authorization",
+            "value": "Bearer COLLER_LE_TOKEN_ICI",
+            "enabled": true
+          }
+        ],
+        "queryParams": [
+          {
+            "name": "page",
+            "value": "1",
+            "enabled": false
+          },
+          {
+            "name": "page_size",
+            "value": "1",
+            "enabled": false
+          }
+        ],
+        "pathParams": [],
+        "auth": {
+          "type": "none"
+        },
+        "body": {
+          "type": "none"
+        }
+      },
+      {
+        "name": "[Comptes] Créer un compte",
+        "method": "POST",
+        "url": "http://localhost:8000/api/users/",
+        "headers": [
+          {
+            "name": "Authorization",
+            "value": "Bearer COLLER_LE_TOKEN_ICI",
+            "enabled": true
+          },
+          {
+            "name": "Content-Type",
+            "value": "application/json",
+            "enabled": true
+          }
+        ],
+        "queryParams": [],
+        "pathParams": [],
+        "auth": {
+          "type": "none"
+        },
+        "body": {
+          "type": "text",
+          "text": {
+            "format": "application/json",
+            "value": "{\n  \"email\": \"jean@usine.sn\",\n  \"username\": \"jean\",\n  \"password\": \"Str0ng-pass-123\",\n  \"role\": \"admin\"\n}"
+          }
+        }
+      },
+      {
+        "name": "[Comptes] Voir un compte",
+        "method": "GET",
+        "url": "http://localhost:8000/api/users/:id/",
+        "headers": [
+          {
+            "name": "Authorization",
+            "value": "Bearer COLLER_LE_TOKEN_ICI",
+            "enabled": true
+          }
+        ],
+        "queryParams": [],
+        "pathParams": [
+          {
+            "name": "id",
+            "value": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+            "enabled": true
+          }
+        ],
+        "auth": {
+          "type": "none"
+        },
+        "body": {
+          "type": "none"
+        }
+      },
+      {
+        "name": "[Comptes] Remplacer un compte",
+        "method": "PUT",
+        "url": "http://localhost:8000/api/users/:id/",
+        "headers": [
+          {
+            "name": "Authorization",
+            "value": "Bearer COLLER_LE_TOKEN_ICI",
+            "enabled": true
+          },
+          {
+            "name": "Content-Type",
+            "value": "application/json",
+            "enabled": true
+          }
+        ],
+        "queryParams": [],
+        "pathParams": [
+          {
+            "name": "id",
+            "value": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+            "enabled": true
+          }
+        ],
+        "auth": {
+          "type": "none"
+        },
+        "body": {
+          "type": "text",
+          "text": {
+            "format": "application/json",
+            "value": "{\n  \"email\": \"jean@usine.sn\",\n  \"username\": \"jean\",\n  \"role\": \"admin\",\n  \"is_active\": true\n}"
+          }
+        }
+      },
+      {
+        "name": "[Comptes] Modifier un compte",
+        "method": "PATCH",
+        "url": "http://localhost:8000/api/users/:id/",
+        "headers": [
+          {
+            "name": "Authorization",
+            "value": "Bearer COLLER_LE_TOKEN_ICI",
+            "enabled": true
+          },
+          {
+            "name": "Content-Type",
+            "value": "application/json",
+            "enabled": true
+          }
+        ],
+        "queryParams": [],
+        "pathParams": [
+          {
+            "name": "id",
+            "value": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+            "enabled": true
+          }
+        ],
+        "auth": {
+          "type": "none"
+        },
+        "body": {
+          "type": "text",
+          "text": {
+            "format": "application/json",
+            "value": "{\n  \"email\": \"jean@usine.sn\",\n  \"username\": \"jean\",\n  \"role\": \"admin\",\n  \"is_active\": true\n}"
+          }
+        }
+      },
+      {
+        "name": "[Comptes] Désactiver un compte",
+        "method": "DELETE",
+        "url": "http://localhost:8000/api/users/:id/",
+        "headers": [
+          {
+            "name": "Authorization",
+            "value": "Bearer COLLER_LE_TOKEN_ICI",
+            "enabled": true
+          }
+        ],
+        "queryParams": [],
+        "pathParams": [
+          {
+            "name": "id",
+            "value": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+            "enabled": true
+          }
+        ],
+        "auth": {
+          "type": "none"
+        },
+        "body": {
+          "type": "none"
+        }
+      },
+      {
+        "name": "[Ateliers] Lister les ateliers",
+        "method": "GET",
+        "url": "http://localhost:8000/api/ateliers/",
+        "headers": [
+          {
+            "name": "Authorization",
+            "value": "Bearer COLLER_LE_TOKEN_ICI",
+            "enabled": true
+          }
+        ],
+        "queryParams": [
+          {
+            "name": "page",
+            "value": "1",
+            "enabled": false
+          },
+          {
+            "name": "page_size",
+            "value": "1",
+            "enabled": false
+          }
+        ],
+        "pathParams": [],
+        "auth": {
+          "type": "none"
+        },
+        "body": {
+          "type": "none"
+        }
+      },
+      {
+        "name": "[Ateliers] Créer un atelier",
+        "method": "POST",
+        "url": "http://localhost:8000/api/ateliers/",
+        "headers": [
+          {
+            "name": "Authorization",
+            "value": "Bearer COLLER_LE_TOKEN_ICI",
+            "enabled": true
+          },
+          {
+            "name": "Content-Type",
+            "value": "application/json",
+            "enabled": true
+          }
+        ],
+        "queryParams": [],
+        "pathParams": [],
+        "auth": {
+          "type": "none"
+        },
+        "body": {
+          "type": "text",
+          "text": {
+            "format": "application/json",
+            "value": "{\n  \"numero\": 1,\n  \"libelle\": \"Montage\",\n  \"responsable\": \"3fa85f64-5717-4562-b3fc-2c963f66afa6\"\n}"
+          }
+        }
+      },
+      {
+        "name": "[Ateliers] Voir un atelier",
+        "method": "GET",
+        "url": "http://localhost:8000/api/ateliers/:id/",
+        "headers": [
+          {
+            "name": "Authorization",
+            "value": "Bearer COLLER_LE_TOKEN_ICI",
+            "enabled": true
+          }
+        ],
+        "queryParams": [],
+        "pathParams": [
+          {
+            "name": "id",
+            "value": "1",
+            "enabled": true
+          }
+        ],
+        "auth": {
+          "type": "none"
+        },
+        "body": {
+          "type": "none"
+        }
+      },
+      {
+        "name": "[Ateliers] Remplacer un atelier",
+        "method": "PUT",
+        "url": "http://localhost:8000/api/ateliers/:id/",
+        "headers": [
+          {
+            "name": "Authorization",
+            "value": "Bearer COLLER_LE_TOKEN_ICI",
+            "enabled": true
+          },
+          {
+            "name": "Content-Type",
+            "value": "application/json",
+            "enabled": true
+          }
+        ],
+        "queryParams": [],
+        "pathParams": [
+          {
+            "name": "id",
+            "value": "1",
+            "enabled": true
+          }
+        ],
+        "auth": {
+          "type": "none"
+        },
+        "body": {
+          "type": "text",
+          "text": {
+            "format": "application/json",
+            "value": "{\n  \"numero\": 1,\n  \"libelle\": \"Montage\",\n  \"responsable\": \"3fa85f64-5717-4562-b3fc-2c963f66afa6\"\n}"
+          }
+        }
+      },
+      {
+        "name": "[Ateliers] Modifier un atelier",
+        "method": "PATCH",
+        "url": "http://localhost:8000/api/ateliers/:id/",
+        "headers": [
+          {
+            "name": "Authorization",
+            "value": "Bearer COLLER_LE_TOKEN_ICI",
+            "enabled": true
+          },
+          {
+            "name": "Content-Type",
+            "value": "application/json",
+            "enabled": true
+          }
+        ],
+        "queryParams": [],
+        "pathParams": [
+          {
+            "name": "id",
+            "value": "1",
+            "enabled": true
+          }
+        ],
+        "auth": {
+          "type": "none"
+        },
+        "body": {
+          "type": "text",
+          "text": {
+            "format": "application/json",
+            "value": "{\n  \"numero\": 1,\n  \"libelle\": \"Montage\",\n  \"responsable\": \"3fa85f64-5717-4562-b3fc-2c963f66afa6\"\n}"
+          }
+        }
+      },
+      {
+        "name": "[Ateliers] Supprimer un atelier",
+        "method": "DELETE",
+        "url": "http://localhost:8000/api/ateliers/:id/",
+        "headers": [
+          {
+            "name": "Authorization",
+            "value": "Bearer COLLER_LE_TOKEN_ICI",
+            "enabled": true
+          }
+        ],
+        "queryParams": [],
+        "pathParams": [
+          {
+            "name": "id",
+            "value": "1",
+            "enabled": true
+          }
+        ],
+        "auth": {
+          "type": "none"
+        },
+        "body": {
+          "type": "none"
+        }
+      },
+      {
+        "name": "[Lignes] Lister les lignes",
+        "method": "GET",
+        "url": "http://localhost:8000/api/lignes/",
+        "headers": [
+          {
+            "name": "Authorization",
+            "value": "Bearer COLLER_LE_TOKEN_ICI",
+            "enabled": true
+          }
+        ],
+        "queryParams": [
+          {
+            "name": "page",
+            "value": "1",
+            "enabled": false
+          },
+          {
+            "name": "page_size",
+            "value": "1",
+            "enabled": false
+          }
+        ],
+        "pathParams": [],
+        "auth": {
+          "type": "none"
+        },
+        "body": {
+          "type": "none"
+        }
+      },
+      {
+        "name": "[Lignes] Créer une ligne",
+        "method": "POST",
+        "url": "http://localhost:8000/api/lignes/",
+        "headers": [
+          {
+            "name": "Authorization",
+            "value": "Bearer COLLER_LE_TOKEN_ICI",
+            "enabled": true
+          },
+          {
+            "name": "Content-Type",
+            "value": "application/json",
+            "enabled": true
+          }
+        ],
+        "queryParams": [],
+        "pathParams": [],
+        "auth": {
+          "type": "none"
+        },
+        "body": {
+          "type": "text",
+          "text": {
+            "format": "application/json",
+            "value": "{\n  \"numero\": 1,\n  \"nb_operateurs\": 4,\n  \"atelier\": 1\n}"
+          }
+        }
+      },
+      {
+        "name": "[Lignes] Voir une ligne",
+        "method": "GET",
+        "url": "http://localhost:8000/api/lignes/:id/",
+        "headers": [
+          {
+            "name": "Authorization",
+            "value": "Bearer COLLER_LE_TOKEN_ICI",
+            "enabled": true
+          }
+        ],
+        "queryParams": [],
+        "pathParams": [
+          {
+            "name": "id",
+            "value": "1",
+            "enabled": true
+          }
+        ],
+        "auth": {
+          "type": "none"
+        },
+        "body": {
+          "type": "none"
+        }
+      },
+      {
+        "name": "[Lignes] Remplacer une ligne",
+        "method": "PUT",
+        "url": "http://localhost:8000/api/lignes/:id/",
+        "headers": [
+          {
+            "name": "Authorization",
+            "value": "Bearer COLLER_LE_TOKEN_ICI",
+            "enabled": true
+          },
+          {
+            "name": "Content-Type",
+            "value": "application/json",
+            "enabled": true
+          }
+        ],
+        "queryParams": [],
+        "pathParams": [
+          {
+            "name": "id",
+            "value": "1",
+            "enabled": true
+          }
+        ],
+        "auth": {
+          "type": "none"
+        },
+        "body": {
+          "type": "text",
+          "text": {
+            "format": "application/json",
+            "value": "{\n  \"numero\": 1,\n  \"nb_operateurs\": 4,\n  \"atelier\": 1\n}"
+          }
+        }
+      },
+      {
+        "name": "[Lignes] Modifier une ligne",
+        "method": "PATCH",
+        "url": "http://localhost:8000/api/lignes/:id/",
+        "headers": [
+          {
+            "name": "Authorization",
+            "value": "Bearer COLLER_LE_TOKEN_ICI",
+            "enabled": true
+          },
+          {
+            "name": "Content-Type",
+            "value": "application/json",
+            "enabled": true
+          }
+        ],
+        "queryParams": [],
+        "pathParams": [
+          {
+            "name": "id",
+            "value": "1",
+            "enabled": true
+          }
+        ],
+        "auth": {
+          "type": "none"
+        },
+        "body": {
+          "type": "text",
+          "text": {
+            "format": "application/json",
+            "value": "{\n  \"numero\": 1,\n  \"nb_operateurs\": 4,\n  \"atelier\": 1\n}"
+          }
+        }
+      },
+      {
+        "name": "[Lignes] Supprimer une ligne",
+        "method": "DELETE",
+        "url": "http://localhost:8000/api/lignes/:id/",
+        "headers": [
+          {
+            "name": "Authorization",
+            "value": "Bearer COLLER_LE_TOKEN_ICI",
+            "enabled": true
+          }
+        ],
+        "queryParams": [],
+        "pathParams": [
+          {
+            "name": "id",
+            "value": "1",
+            "enabled": true
+          }
+        ],
+        "auth": {
+          "type": "none"
+        },
+        "body": {
+          "type": "none"
+        }
+      },
+      {
+        "name": "[Équipes] Lister les équipes",
+        "method": "GET",
+        "url": "http://localhost:8000/api/equipes/",
+        "headers": [
+          {
+            "name": "Authorization",
+            "value": "Bearer COLLER_LE_TOKEN_ICI",
+            "enabled": true
+          }
+        ],
+        "queryParams": [
+          {
+            "name": "page",
+            "value": "1",
+            "enabled": false
+          },
+          {
+            "name": "page_size",
+            "value": "1",
+            "enabled": false
+          }
+        ],
+        "pathParams": [],
+        "auth": {
+          "type": "none"
+        },
+        "body": {
+          "type": "none"
+        }
+      },
+      {
+        "name": "[Équipes] Créer une équipe",
+        "method": "POST",
+        "url": "http://localhost:8000/api/equipes/",
+        "headers": [
+          {
+            "name": "Authorization",
+            "value": "Bearer COLLER_LE_TOKEN_ICI",
+            "enabled": true
+          },
+          {
+            "name": "Content-Type",
+            "value": "application/json",
+            "enabled": true
+          }
+        ],
+        "queryParams": [],
+        "pathParams": [],
+        "auth": {
+          "type": "none"
+        },
+        "body": {
+          "type": "text",
+          "text": {
+            "format": "application/json",
+            "value": "{\n  \"numero\": 1,\n  \"libelle\": \"Montage\",\n  \"responsable\": \"3fa85f64-5717-4562-b3fc-2c963f66afa6\"\n}"
+          }
+        }
+      },
+      {
+        "name": "[Équipes] Voir une équipe",
+        "method": "GET",
+        "url": "http://localhost:8000/api/equipes/:id/",
+        "headers": [
+          {
+            "name": "Authorization",
+            "value": "Bearer COLLER_LE_TOKEN_ICI",
+            "enabled": true
+          }
+        ],
+        "queryParams": [],
+        "pathParams": [
+          {
+            "name": "id",
+            "value": "1",
+            "enabled": true
+          }
+        ],
+        "auth": {
+          "type": "none"
+        },
+        "body": {
+          "type": "none"
+        }
+      },
+      {
+        "name": "[Équipes] Remplacer une équipe",
+        "method": "PUT",
+        "url": "http://localhost:8000/api/equipes/:id/",
+        "headers": [
+          {
+            "name": "Authorization",
+            "value": "Bearer COLLER_LE_TOKEN_ICI",
+            "enabled": true
+          },
+          {
+            "name": "Content-Type",
+            "value": "application/json",
+            "enabled": true
+          }
+        ],
+        "queryParams": [],
+        "pathParams": [
+          {
+            "name": "id",
+            "value": "1",
+            "enabled": true
+          }
+        ],
+        "auth": {
+          "type": "none"
+        },
+        "body": {
+          "type": "text",
+          "text": {
+            "format": "application/json",
+            "value": "{\n  \"numero\": 1,\n  \"libelle\": \"Montage\",\n  \"responsable\": \"3fa85f64-5717-4562-b3fc-2c963f66afa6\"\n}"
+          }
+        }
+      },
+      {
+        "name": "[Équipes] Modifier une équipe",
+        "method": "PATCH",
+        "url": "http://localhost:8000/api/equipes/:id/",
+        "headers": [
+          {
+            "name": "Authorization",
+            "value": "Bearer COLLER_LE_TOKEN_ICI",
+            "enabled": true
+          },
+          {
+            "name": "Content-Type",
+            "value": "application/json",
+            "enabled": true
+          }
+        ],
+        "queryParams": [],
+        "pathParams": [
+          {
+            "name": "id",
+            "value": "1",
+            "enabled": true
+          }
+        ],
+        "auth": {
+          "type": "none"
+        },
+        "body": {
+          "type": "text",
+          "text": {
+            "format": "application/json",
+            "value": "{\n  \"numero\": 1,\n  \"libelle\": \"Montage\",\n  \"responsable\": \"3fa85f64-5717-4562-b3fc-2c963f66afa6\"\n}"
+          }
+        }
+      },
+      {
+        "name": "[Équipes] Supprimer une équipe",
+        "method": "DELETE",
+        "url": "http://localhost:8000/api/equipes/:id/",
+        "headers": [
+          {
+            "name": "Authorization",
+            "value": "Bearer COLLER_LE_TOKEN_ICI",
+            "enabled": true
+          }
+        ],
+        "queryParams": [],
+        "pathParams": [
+          {
+            "name": "id",
+            "value": "1",
+            "enabled": true
+          }
+        ],
+        "auth": {
+          "type": "none"
+        },
+        "body": {
+          "type": "none"
+        }
+      },
+      {
+        "name": "[Opérateurs] Lister les opérateurs",
+        "method": "GET",
+        "url": "http://localhost:8000/api/operateurs/",
+        "headers": [
+          {
+            "name": "Authorization",
+            "value": "Bearer COLLER_LE_TOKEN_ICI",
+            "enabled": true
+          }
+        ],
+        "queryParams": [
+          {
+            "name": "page",
+            "value": "1",
+            "enabled": false
+          },
+          {
+            "name": "page_size",
+            "value": "1",
+            "enabled": false
+          }
+        ],
+        "pathParams": [],
+        "auth": {
+          "type": "none"
+        },
+        "body": {
+          "type": "none"
+        }
+      },
+      {
+        "name": "[Opérateurs] Créer un opérateur",
+        "method": "POST",
+        "url": "http://localhost:8000/api/operateurs/",
+        "headers": [
+          {
+            "name": "Authorization",
+            "value": "Bearer COLLER_LE_TOKEN_ICI",
+            "enabled": true
+          },
+          {
+            "name": "Content-Type",
+            "value": "application/json",
+            "enabled": true
+          }
+        ],
+        "queryParams": [],
+        "pathParams": [],
+        "auth": {
+          "type": "none"
+        },
+        "body": {
+          "type": "text",
+          "text": {
+            "format": "application/json",
+            "value": "{\n  \"matricule\": \"OP-001\",\n  \"nom\": \"Diop\",\n  \"prenom\": \"Awa\",\n  \"date_entree\": \"2024-01-15\",\n  \"equipe\": 1,\n  \"user\": \"3fa85f64-5717-4562-b3fc-2c963f66afa6\"\n}"
+          }
+        }
+      },
+      {
+        "name": "[Opérateurs] Voir un opérateur",
+        "method": "GET",
+        "url": "http://localhost:8000/api/operateurs/:id/",
+        "headers": [
+          {
+            "name": "Authorization",
+            "value": "Bearer COLLER_LE_TOKEN_ICI",
+            "enabled": true
+          }
+        ],
+        "queryParams": [],
+        "pathParams": [
+          {
+            "name": "id",
+            "value": "1",
+            "enabled": true
+          }
+        ],
+        "auth": {
+          "type": "none"
+        },
+        "body": {
+          "type": "none"
+        }
+      },
+      {
+        "name": "[Opérateurs] Remplacer un opérateur",
+        "method": "PUT",
+        "url": "http://localhost:8000/api/operateurs/:id/",
+        "headers": [
+          {
+            "name": "Authorization",
+            "value": "Bearer COLLER_LE_TOKEN_ICI",
+            "enabled": true
+          },
+          {
+            "name": "Content-Type",
+            "value": "application/json",
+            "enabled": true
+          }
+        ],
+        "queryParams": [],
+        "pathParams": [
+          {
+            "name": "id",
+            "value": "1",
+            "enabled": true
+          }
+        ],
+        "auth": {
+          "type": "none"
+        },
+        "body": {
+          "type": "text",
+          "text": {
+            "format": "application/json",
+            "value": "{\n  \"matricule\": \"OP-001\",\n  \"nom\": \"Diop\",\n  \"prenom\": \"Awa\",\n  \"date_entree\": \"2024-01-15\",\n  \"equipe\": 1,\n  \"user\": \"3fa85f64-5717-4562-b3fc-2c963f66afa6\"\n}"
+          }
+        }
+      },
+      {
+        "name": "[Opérateurs] Modifier un opérateur",
+        "method": "PATCH",
+        "url": "http://localhost:8000/api/operateurs/:id/",
+        "headers": [
+          {
+            "name": "Authorization",
+            "value": "Bearer COLLER_LE_TOKEN_ICI",
+            "enabled": true
+          },
+          {
+            "name": "Content-Type",
+            "value": "application/json",
+            "enabled": true
+          }
+        ],
+        "queryParams": [],
+        "pathParams": [
+          {
+            "name": "id",
+            "value": "1",
+            "enabled": true
+          }
+        ],
+        "auth": {
+          "type": "none"
+        },
+        "body": {
+          "type": "text",
+          "text": {
+            "format": "application/json",
+            "value": "{\n  \"matricule\": \"OP-001\",\n  \"nom\": \"Diop\",\n  \"prenom\": \"Awa\",\n  \"date_entree\": \"2024-01-15\",\n  \"equipe\": 1,\n  \"user\": \"3fa85f64-5717-4562-b3fc-2c963f66afa6\"\n}"
+          }
+        }
+      },
+      {
+        "name": "[Opérateurs] Supprimer un opérateur",
+        "method": "DELETE",
+        "url": "http://localhost:8000/api/operateurs/:id/",
+        "headers": [
+          {
+            "name": "Authorization",
+            "value": "Bearer COLLER_LE_TOKEN_ICI",
+            "enabled": true
+          }
+        ],
+        "queryParams": [],
+        "pathParams": [
+          {
+            "name": "id",
+            "value": "1",
+            "enabled": true
+          }
+        ],
+        "auth": {
+          "type": "none"
+        },
+        "body": {
+          "type": "none"
+        }
+      },
+      {
+        "name": "[Produits] Lister les produits",
+        "method": "GET",
+        "url": "http://localhost:8000/api/produits/",
+        "headers": [
+          {
+            "name": "Authorization",
+            "value": "Bearer COLLER_LE_TOKEN_ICI",
+            "enabled": true
+          }
+        ],
+        "queryParams": [
+          {
+            "name": "page",
+            "value": "1",
+            "enabled": false
+          },
+          {
+            "name": "page_size",
+            "value": "1",
+            "enabled": false
+          }
+        ],
+        "pathParams": [],
+        "auth": {
+          "type": "none"
+        },
+        "body": {
+          "type": "none"
+        }
+      },
+      {
+        "name": "[Produits] Créer un produit",
+        "method": "POST",
+        "url": "http://localhost:8000/api/produits/",
+        "headers": [
+          {
+            "name": "Authorization",
+            "value": "Bearer COLLER_LE_TOKEN_ICI",
+            "enabled": true
+          },
+          {
+            "name": "Content-Type",
+            "value": "application/json",
+            "enabled": true
+          }
+        ],
+        "queryParams": [],
+        "pathParams": [],
+        "auth": {
+          "type": "none"
+        },
+        "body": {
+          "type": "text",
+          "text": {
+            "format": "application/json",
+            "value": "{\n  \"reference\": \"REF-001\",\n  \"designation\": \"Boîte de thon\",\n  \"prix_vente\": 500,\n  \"quantite_stock\": 10\n}"
+          }
+        }
+      },
+      {
+        "name": "[Produits] Voir un produit",
+        "method": "GET",
+        "url": "http://localhost:8000/api/produits/:id/",
+        "headers": [
+          {
+            "name": "Authorization",
+            "value": "Bearer COLLER_LE_TOKEN_ICI",
+            "enabled": true
+          }
+        ],
+        "queryParams": [],
+        "pathParams": [
+          {
+            "name": "id",
+            "value": "1",
+            "enabled": true
+          }
+        ],
+        "auth": {
+          "type": "none"
+        },
+        "body": {
+          "type": "none"
+        }
+      },
+      {
+        "name": "[Produits] Remplacer un produit",
+        "method": "PUT",
+        "url": "http://localhost:8000/api/produits/:id/",
+        "headers": [
+          {
+            "name": "Authorization",
+            "value": "Bearer COLLER_LE_TOKEN_ICI",
+            "enabled": true
+          },
+          {
+            "name": "Content-Type",
+            "value": "application/json",
+            "enabled": true
+          }
+        ],
+        "queryParams": [],
+        "pathParams": [
+          {
+            "name": "id",
+            "value": "1",
+            "enabled": true
+          }
+        ],
+        "auth": {
+          "type": "none"
+        },
+        "body": {
+          "type": "text",
+          "text": {
+            "format": "application/json",
+            "value": "{\n  \"reference\": \"REF-001\",\n  \"designation\": \"Boîte de thon\",\n  \"prix_vente\": 500,\n  \"quantite_stock\": 10\n}"
+          }
+        }
+      },
+      {
+        "name": "[Produits] Modifier un produit",
+        "method": "PATCH",
+        "url": "http://localhost:8000/api/produits/:id/",
+        "headers": [
+          {
+            "name": "Authorization",
+            "value": "Bearer COLLER_LE_TOKEN_ICI",
+            "enabled": true
+          },
+          {
+            "name": "Content-Type",
+            "value": "application/json",
+            "enabled": true
+          }
+        ],
+        "queryParams": [],
+        "pathParams": [
+          {
+            "name": "id",
+            "value": "1",
+            "enabled": true
+          }
+        ],
+        "auth": {
+          "type": "none"
+        },
+        "body": {
+          "type": "text",
+          "text": {
+            "format": "application/json",
+            "value": "{\n  \"reference\": \"REF-001\",\n  \"designation\": \"Boîte de thon\",\n  \"prix_vente\": 500,\n  \"quantite_stock\": 10\n}"
+          }
+        }
+      },
+      {
+        "name": "[Produits] Supprimer un produit",
+        "method": "DELETE",
+        "url": "http://localhost:8000/api/produits/:id/",
+        "headers": [
+          {
+            "name": "Authorization",
+            "value": "Bearer COLLER_LE_TOKEN_ICI",
+            "enabled": true
+          }
+        ],
+        "queryParams": [],
+        "pathParams": [
+          {
+            "name": "id",
+            "value": "1",
+            "enabled": true
+          }
+        ],
+        "auth": {
+          "type": "none"
+        },
+        "body": {
+          "type": "none"
+        }
+      },
+      {
+        "name": "[Lots de production] Lister les lots de production",
+        "method": "GET",
+        "url": "http://localhost:8000/api/lots/",
+        "headers": [
+          {
+            "name": "Authorization",
+            "value": "Bearer COLLER_LE_TOKEN_ICI",
+            "enabled": true
+          }
+        ],
+        "queryParams": [
+          {
+            "name": "page",
+            "value": "1",
+            "enabled": false
+          },
+          {
+            "name": "page_size",
+            "value": "1",
+            "enabled": false
+          },
+          {
+            "name": "date_debut",
+            "value": "2026-12-01",
+            "enabled": false
+          },
+          {
+            "name": "date_fin",
+            "value": "2026-12-01",
+            "enabled": false
+          },
+          {
+            "name": "ligne",
+            "value": "1",
+            "enabled": false
+          },
+          {
+            "name": "produit",
+            "value": "1",
+            "enabled": false
+          }
+        ],
+        "pathParams": [],
+        "auth": {
+          "type": "none"
+        },
+        "body": {
+          "type": "none"
+        }
+      },
+      {
+        "name": "[Lots de production] Créer un lot de production",
+        "method": "POST",
+        "url": "http://localhost:8000/api/lots/",
+        "headers": [
+          {
+            "name": "Authorization",
+            "value": "Bearer COLLER_LE_TOKEN_ICI",
+            "enabled": true
+          },
+          {
+            "name": "Content-Type",
+            "value": "application/json",
+            "enabled": true
+          }
+        ],
+        "queryParams": [],
+        "pathParams": [],
+        "auth": {
+          "type": "none"
+        },
+        "body": {
+          "type": "text",
+          "text": {
+            "format": "application/json",
+            "value": "{\n  \"numero\": 1,\n  \"date_production\": \"2026-12-01\",\n  \"ligne\": 1,\n  \"produit\": 1,\n  \"ouvriers\": [\n    1\n  ]\n}"
+          }
+        }
+      },
+      {
+        "name": "[Lots de production] Voir un lot de production",
+        "method": "GET",
+        "url": "http://localhost:8000/api/lots/:id/",
+        "headers": [
+          {
+            "name": "Authorization",
+            "value": "Bearer COLLER_LE_TOKEN_ICI",
+            "enabled": true
+          }
+        ],
+        "queryParams": [],
+        "pathParams": [
+          {
+            "name": "id",
+            "value": "1",
+            "enabled": true
+          }
+        ],
+        "auth": {
+          "type": "none"
+        },
+        "body": {
+          "type": "none"
+        }
+      },
+      {
+        "name": "[Lots de production] Remplacer un lot de production",
+        "method": "PUT",
+        "url": "http://localhost:8000/api/lots/:id/",
+        "headers": [
+          {
+            "name": "Authorization",
+            "value": "Bearer COLLER_LE_TOKEN_ICI",
+            "enabled": true
+          },
+          {
+            "name": "Content-Type",
+            "value": "application/json",
+            "enabled": true
+          }
+        ],
+        "queryParams": [],
+        "pathParams": [
+          {
+            "name": "id",
+            "value": "1",
+            "enabled": true
+          }
+        ],
+        "auth": {
+          "type": "none"
+        },
+        "body": {
+          "type": "text",
+          "text": {
+            "format": "application/json",
+            "value": "{\n  \"numero\": 1,\n  \"date_production\": \"2026-12-01\",\n  \"ligne\": 1,\n  \"produit\": 1,\n  \"ouvriers\": [\n    1\n  ]\n}"
+          }
+        }
+      },
+      {
+        "name": "[Lots de production] Modifier un lot de production",
+        "method": "PATCH",
+        "url": "http://localhost:8000/api/lots/:id/",
+        "headers": [
+          {
+            "name": "Authorization",
+            "value": "Bearer COLLER_LE_TOKEN_ICI",
+            "enabled": true
+          },
+          {
+            "name": "Content-Type",
+            "value": "application/json",
+            "enabled": true
+          }
+        ],
+        "queryParams": [],
+        "pathParams": [
+          {
+            "name": "id",
+            "value": "1",
+            "enabled": true
+          }
+        ],
+        "auth": {
+          "type": "none"
+        },
+        "body": {
+          "type": "text",
+          "text": {
+            "format": "application/json",
+            "value": "{\n  \"numero\": 1,\n  \"date_production\": \"2026-12-01\",\n  \"ligne\": 1,\n  \"produit\": 1,\n  \"ouvriers\": [\n    1\n  ]\n}"
+          }
+        }
+      },
+      {
+        "name": "[Lots de production] Supprimer un lot de production",
+        "method": "DELETE",
+        "url": "http://localhost:8000/api/lots/:id/",
+        "headers": [
+          {
+            "name": "Authorization",
+            "value": "Bearer COLLER_LE_TOKEN_ICI",
+            "enabled": true
+          }
+        ],
+        "queryParams": [],
+        "pathParams": [
+          {
+            "name": "id",
+            "value": "1",
+            "enabled": true
+          }
+        ],
+        "auth": {
+          "type": "none"
+        },
+        "body": {
+          "type": "none"
+        }
+      },
+      {
+        "name": "[Types d'incident] Lister les types d'incident",
+        "method": "GET",
+        "url": "http://localhost:8000/api/types-incident/",
+        "headers": [
+          {
+            "name": "Authorization",
+            "value": "Bearer COLLER_LE_TOKEN_ICI",
+            "enabled": true
+          }
+        ],
+        "queryParams": [
+          {
+            "name": "page",
+            "value": "1",
+            "enabled": false
+          },
+          {
+            "name": "page_size",
+            "value": "1",
+            "enabled": false
+          }
+        ],
+        "pathParams": [],
+        "auth": {
+          "type": "none"
+        },
+        "body": {
+          "type": "none"
+        }
+      },
+      {
+        "name": "[Types d'incident] Créer un type d'incident",
+        "method": "POST",
+        "url": "http://localhost:8000/api/types-incident/",
+        "headers": [
+          {
+            "name": "Authorization",
+            "value": "Bearer COLLER_LE_TOKEN_ICI",
+            "enabled": true
+          },
+          {
+            "name": "Content-Type",
+            "value": "application/json",
+            "enabled": true
+          }
+        ],
+        "queryParams": [],
+        "pathParams": [],
+        "auth": {
+          "type": "none"
+        },
+        "body": {
+          "type": "text",
+          "text": {
+            "format": "application/json",
+            "value": "{\n  \"code\": \"F01\",\n  \"libelle\": \"Montage\"\n}"
+          }
+        }
+      },
+      {
+        "name": "[Types d'incident] Voir un type d'incident",
+        "method": "GET",
+        "url": "http://localhost:8000/api/types-incident/:id/",
+        "headers": [
+          {
+            "name": "Authorization",
+            "value": "Bearer COLLER_LE_TOKEN_ICI",
+            "enabled": true
+          }
+        ],
+        "queryParams": [],
+        "pathParams": [
+          {
+            "name": "id",
+            "value": "1",
+            "enabled": true
+          }
+        ],
+        "auth": {
+          "type": "none"
+        },
+        "body": {
+          "type": "none"
+        }
+      },
+      {
+        "name": "[Types d'incident] Remplacer un type d'incident",
+        "method": "PUT",
+        "url": "http://localhost:8000/api/types-incident/:id/",
+        "headers": [
+          {
+            "name": "Authorization",
+            "value": "Bearer COLLER_LE_TOKEN_ICI",
+            "enabled": true
+          },
+          {
+            "name": "Content-Type",
+            "value": "application/json",
+            "enabled": true
+          }
+        ],
+        "queryParams": [],
+        "pathParams": [
+          {
+            "name": "id",
+            "value": "1",
+            "enabled": true
+          }
+        ],
+        "auth": {
+          "type": "none"
+        },
+        "body": {
+          "type": "text",
+          "text": {
+            "format": "application/json",
+            "value": "{\n  \"code\": \"F01\",\n  \"libelle\": \"Montage\"\n}"
+          }
+        }
+      },
+      {
+        "name": "[Types d'incident] Modifier un type d'incident",
+        "method": "PATCH",
+        "url": "http://localhost:8000/api/types-incident/:id/",
+        "headers": [
+          {
+            "name": "Authorization",
+            "value": "Bearer COLLER_LE_TOKEN_ICI",
+            "enabled": true
+          },
+          {
+            "name": "Content-Type",
+            "value": "application/json",
+            "enabled": true
+          }
+        ],
+        "queryParams": [],
+        "pathParams": [
+          {
+            "name": "id",
+            "value": "1",
+            "enabled": true
+          }
+        ],
+        "auth": {
+          "type": "none"
+        },
+        "body": {
+          "type": "text",
+          "text": {
+            "format": "application/json",
+            "value": "{\n  \"code\": \"F01\",\n  \"libelle\": \"Montage\"\n}"
+          }
+        }
+      },
+      {
+        "name": "[Types d'incident] Supprimer un type d'incident",
+        "method": "DELETE",
+        "url": "http://localhost:8000/api/types-incident/:id/",
+        "headers": [
+          {
+            "name": "Authorization",
+            "value": "Bearer COLLER_LE_TOKEN_ICI",
+            "enabled": true
+          }
+        ],
+        "queryParams": [],
+        "pathParams": [
+          {
+            "name": "id",
+            "value": "1",
+            "enabled": true
+          }
+        ],
+        "auth": {
+          "type": "none"
+        },
+        "body": {
+          "type": "none"
+        }
+      },
+      {
+        "name": "[Incidents] Lister les incidents",
+        "method": "GET",
+        "url": "http://localhost:8000/api/incidents/",
+        "headers": [
+          {
+            "name": "Authorization",
+            "value": "Bearer COLLER_LE_TOKEN_ICI",
+            "enabled": true
+          }
+        ],
+        "queryParams": [
+          {
+            "name": "page",
+            "value": "1",
+            "enabled": false
+          },
+          {
+            "name": "page_size",
+            "value": "1",
+            "enabled": false
+          },
+          {
+            "name": "lot",
+            "value": "1",
+            "enabled": false
+          }
+        ],
+        "pathParams": [],
+        "auth": {
+          "type": "none"
+        },
+        "body": {
+          "type": "none"
+        }
+      },
+      {
+        "name": "[Incidents] Créer un incident",
+        "method": "POST",
+        "url": "http://localhost:8000/api/incidents/",
+        "headers": [
+          {
+            "name": "Authorization",
+            "value": "Bearer COLLER_LE_TOKEN_ICI",
+            "enabled": true
+          },
+          {
+            "name": "Content-Type",
+            "value": "application/json",
+            "enabled": true
+          }
+        ],
+        "queryParams": [],
+        "pathParams": [],
+        "auth": {
+          "type": "none"
+        },
+        "body": {
+          "type": "text",
+          "text": {
+            "format": "application/json",
+            "value": "{\n  \"numero\": 1,\n  \"lot\": 1,\n  \"type_incident\": 1,\n  \"temps_arret\": 45\n}"
+          }
+        }
+      },
+      {
+        "name": "[Incidents] Voir un incident",
+        "method": "GET",
+        "url": "http://localhost:8000/api/incidents/:id/",
+        "headers": [
+          {
+            "name": "Authorization",
+            "value": "Bearer COLLER_LE_TOKEN_ICI",
+            "enabled": true
+          }
+        ],
+        "queryParams": [],
+        "pathParams": [
+          {
+            "name": "id",
+            "value": "1",
+            "enabled": true
+          }
+        ],
+        "auth": {
+          "type": "none"
+        },
+        "body": {
+          "type": "none"
+        }
+      },
+      {
+        "name": "[Incidents] Remplacer un incident",
+        "method": "PUT",
+        "url": "http://localhost:8000/api/incidents/:id/",
+        "headers": [
+          {
+            "name": "Authorization",
+            "value": "Bearer COLLER_LE_TOKEN_ICI",
+            "enabled": true
+          },
+          {
+            "name": "Content-Type",
+            "value": "application/json",
+            "enabled": true
+          }
+        ],
+        "queryParams": [],
+        "pathParams": [
+          {
+            "name": "id",
+            "value": "1",
+            "enabled": true
+          }
+        ],
+        "auth": {
+          "type": "none"
+        },
+        "body": {
+          "type": "text",
+          "text": {
+            "format": "application/json",
+            "value": "{\n  \"numero\": 1,\n  \"lot\": 1,\n  \"type_incident\": 1,\n  \"temps_arret\": 45\n}"
+          }
+        }
+      },
+      {
+        "name": "[Incidents] Modifier un incident",
+        "method": "PATCH",
+        "url": "http://localhost:8000/api/incidents/:id/",
+        "headers": [
+          {
+            "name": "Authorization",
+            "value": "Bearer COLLER_LE_TOKEN_ICI",
+            "enabled": true
+          },
+          {
+            "name": "Content-Type",
+            "value": "application/json",
+            "enabled": true
+          }
+        ],
+        "queryParams": [],
+        "pathParams": [
+          {
+            "name": "id",
+            "value": "1",
+            "enabled": true
+          }
+        ],
+        "auth": {
+          "type": "none"
+        },
+        "body": {
+          "type": "text",
+          "text": {
+            "format": "application/json",
+            "value": "{\n  \"numero\": 1,\n  \"lot\": 1,\n  \"type_incident\": 1,\n  \"temps_arret\": 45\n}"
+          }
+        }
+      },
+      {
+        "name": "[Incidents] Supprimer un incident",
+        "method": "DELETE",
+        "url": "http://localhost:8000/api/incidents/:id/",
+        "headers": [
+          {
+            "name": "Authorization",
+            "value": "Bearer COLLER_LE_TOKEN_ICI",
+            "enabled": true
+          }
+        ],
+        "queryParams": [],
+        "pathParams": [
+          {
+            "name": "id",
+            "value": "1",
+            "enabled": true
+          }
+        ],
+        "auth": {
+          "type": "none"
+        },
+        "body": {
+          "type": "none"
+        }
+      },
+      {
+        "name": "[Fournisseurs] Lister les fournisseurs",
+        "method": "GET",
+        "url": "http://localhost:8000/api/fournisseurs/",
+        "headers": [
+          {
+            "name": "Authorization",
+            "value": "Bearer COLLER_LE_TOKEN_ICI",
+            "enabled": true
+          }
+        ],
+        "queryParams": [
+          {
+            "name": "page",
+            "value": "1",
+            "enabled": false
+          },
+          {
+            "name": "page_size",
+            "value": "1",
+            "enabled": false
+          }
+        ],
+        "pathParams": [],
+        "auth": {
+          "type": "none"
+        },
+        "body": {
+          "type": "none"
+        }
+      },
+      {
+        "name": "[Fournisseurs] Créer un fournisseur",
+        "method": "POST",
+        "url": "http://localhost:8000/api/fournisseurs/",
+        "headers": [
+          {
+            "name": "Authorization",
+            "value": "Bearer COLLER_LE_TOKEN_ICI",
+            "enabled": true
+          },
+          {
+            "name": "Content-Type",
+            "value": "application/json",
+            "enabled": true
+          }
+        ],
+        "queryParams": [],
+        "pathParams": [],
+        "auth": {
+          "type": "none"
+        },
+        "body": {
+          "type": "text",
+          "text": {
+            "format": "application/json",
+            "value": "{\n  \"code\": \"F01\",\n  \"raison_sociale\": \"Métal SA\",\n  \"adresse\": \"Dakar\",\n  \"telephone\": \"+221 77 000 00 00\"\n}"
+          }
+        }
+      },
+      {
+        "name": "[Fournisseurs] Voir un fournisseur",
+        "method": "GET",
+        "url": "http://localhost:8000/api/fournisseurs/:id/",
+        "headers": [
+          {
+            "name": "Authorization",
+            "value": "Bearer COLLER_LE_TOKEN_ICI",
+            "enabled": true
+          }
+        ],
+        "queryParams": [],
+        "pathParams": [
+          {
+            "name": "id",
+            "value": "1",
+            "enabled": true
+          }
+        ],
+        "auth": {
+          "type": "none"
+        },
+        "body": {
+          "type": "none"
+        }
+      },
+      {
+        "name": "[Fournisseurs] Remplacer un fournisseur",
+        "method": "PUT",
+        "url": "http://localhost:8000/api/fournisseurs/:id/",
+        "headers": [
+          {
+            "name": "Authorization",
+            "value": "Bearer COLLER_LE_TOKEN_ICI",
+            "enabled": true
+          },
+          {
+            "name": "Content-Type",
+            "value": "application/json",
+            "enabled": true
+          }
+        ],
+        "queryParams": [],
+        "pathParams": [
+          {
+            "name": "id",
+            "value": "1",
+            "enabled": true
+          }
+        ],
+        "auth": {
+          "type": "none"
+        },
+        "body": {
+          "type": "text",
+          "text": {
+            "format": "application/json",
+            "value": "{\n  \"code\": \"F01\",\n  \"raison_sociale\": \"Métal SA\",\n  \"adresse\": \"Dakar\",\n  \"telephone\": \"+221 77 000 00 00\"\n}"
+          }
+        }
+      },
+      {
+        "name": "[Fournisseurs] Modifier un fournisseur",
+        "method": "PATCH",
+        "url": "http://localhost:8000/api/fournisseurs/:id/",
+        "headers": [
+          {
+            "name": "Authorization",
+            "value": "Bearer COLLER_LE_TOKEN_ICI",
+            "enabled": true
+          },
+          {
+            "name": "Content-Type",
+            "value": "application/json",
+            "enabled": true
+          }
+        ],
+        "queryParams": [],
+        "pathParams": [
+          {
+            "name": "id",
+            "value": "1",
+            "enabled": true
+          }
+        ],
+        "auth": {
+          "type": "none"
+        },
+        "body": {
+          "type": "text",
+          "text": {
+            "format": "application/json",
+            "value": "{\n  \"code\": \"F01\",\n  \"raison_sociale\": \"Métal SA\",\n  \"adresse\": \"Dakar\",\n  \"telephone\": \"+221 77 000 00 00\"\n}"
+          }
+        }
+      },
+      {
+        "name": "[Fournisseurs] Supprimer un fournisseur",
+        "method": "DELETE",
+        "url": "http://localhost:8000/api/fournisseurs/:id/",
+        "headers": [
+          {
+            "name": "Authorization",
+            "value": "Bearer COLLER_LE_TOKEN_ICI",
+            "enabled": true
+          }
+        ],
+        "queryParams": [],
+        "pathParams": [
+          {
+            "name": "id",
+            "value": "1",
+            "enabled": true
+          }
+        ],
+        "auth": {
+          "type": "none"
+        },
+        "body": {
+          "type": "none"
+        }
+      },
+      {
+        "name": "[Pièces] Lister les pièces",
+        "method": "GET",
+        "url": "http://localhost:8000/api/pieces/",
+        "headers": [
+          {
+            "name": "Authorization",
+            "value": "Bearer COLLER_LE_TOKEN_ICI",
+            "enabled": true
+          }
+        ],
+        "queryParams": [
+          {
+            "name": "page",
+            "value": "1",
+            "enabled": false
+          },
+          {
+            "name": "page_size",
+            "value": "1",
+            "enabled": false
+          },
+          {
+            "name": "rupture",
+            "value": "true",
+            "enabled": false
+          }
+        ],
+        "pathParams": [],
+        "auth": {
+          "type": "none"
+        },
+        "body": {
+          "type": "none"
+        }
+      },
+      {
+        "name": "[Pièces] Créer une pièce",
+        "method": "POST",
+        "url": "http://localhost:8000/api/pieces/",
+        "headers": [
+          {
+            "name": "Authorization",
+            "value": "Bearer COLLER_LE_TOKEN_ICI",
+            "enabled": true
+          },
+          {
+            "name": "Content-Type",
+            "value": "application/json",
+            "enabled": true
+          }
+        ],
+        "queryParams": [],
+        "pathParams": [],
+        "auth": {
+          "type": "none"
+        },
+        "body": {
+          "type": "text",
+          "text": {
+            "format": "application/json",
+            "value": "{\n  \"reference\": \"REF-001\",\n  \"libelle\": \"Montage\",\n  \"prix_unitaire_ht\": 2500,\n  \"quantite_stock\": 10\n}"
+          }
+        }
+      },
+      {
+        "name": "[Pièces] Voir une pièce",
+        "method": "GET",
+        "url": "http://localhost:8000/api/pieces/:id/",
+        "headers": [
+          {
+            "name": "Authorization",
+            "value": "Bearer COLLER_LE_TOKEN_ICI",
+            "enabled": true
+          }
+        ],
+        "queryParams": [],
+        "pathParams": [
+          {
+            "name": "id",
+            "value": "1",
+            "enabled": true
+          }
+        ],
+        "auth": {
+          "type": "none"
+        },
+        "body": {
+          "type": "none"
+        }
+      },
+      {
+        "name": "[Pièces] Remplacer une pièce",
+        "method": "PUT",
+        "url": "http://localhost:8000/api/pieces/:id/",
+        "headers": [
+          {
+            "name": "Authorization",
+            "value": "Bearer COLLER_LE_TOKEN_ICI",
+            "enabled": true
+          },
+          {
+            "name": "Content-Type",
+            "value": "application/json",
+            "enabled": true
+          }
+        ],
+        "queryParams": [],
+        "pathParams": [
+          {
+            "name": "id",
+            "value": "1",
+            "enabled": true
+          }
+        ],
+        "auth": {
+          "type": "none"
+        },
+        "body": {
+          "type": "text",
+          "text": {
+            "format": "application/json",
+            "value": "{\n  \"reference\": \"REF-001\",\n  \"libelle\": \"Montage\",\n  \"prix_unitaire_ht\": 2500,\n  \"quantite_stock\": 10\n}"
+          }
+        }
+      },
+      {
+        "name": "[Pièces] Modifier une pièce",
+        "method": "PATCH",
+        "url": "http://localhost:8000/api/pieces/:id/",
+        "headers": [
+          {
+            "name": "Authorization",
+            "value": "Bearer COLLER_LE_TOKEN_ICI",
+            "enabled": true
+          },
+          {
+            "name": "Content-Type",
+            "value": "application/json",
+            "enabled": true
+          }
+        ],
+        "queryParams": [],
+        "pathParams": [
+          {
+            "name": "id",
+            "value": "1",
+            "enabled": true
+          }
+        ],
+        "auth": {
+          "type": "none"
+        },
+        "body": {
+          "type": "text",
+          "text": {
+            "format": "application/json",
+            "value": "{\n  \"reference\": \"REF-001\",\n  \"libelle\": \"Montage\",\n  \"prix_unitaire_ht\": 2500,\n  \"quantite_stock\": 10\n}"
+          }
+        }
+      },
+      {
+        "name": "[Pièces] Supprimer une pièce",
+        "method": "DELETE",
+        "url": "http://localhost:8000/api/pieces/:id/",
+        "headers": [
+          {
+            "name": "Authorization",
+            "value": "Bearer COLLER_LE_TOKEN_ICI",
+            "enabled": true
+          }
+        ],
+        "queryParams": [],
+        "pathParams": [
+          {
+            "name": "id",
+            "value": "1",
+            "enabled": true
+          }
+        ],
+        "auth": {
+          "type": "none"
+        },
+        "body": {
+          "type": "none"
+        }
+      },
+      {
+        "name": "[Achats] Lister les achats",
+        "method": "GET",
+        "url": "http://localhost:8000/api/achats/",
+        "headers": [
+          {
+            "name": "Authorization",
+            "value": "Bearer COLLER_LE_TOKEN_ICI",
+            "enabled": true
+          }
+        ],
+        "queryParams": [
+          {
+            "name": "page",
+            "value": "1",
+            "enabled": false
+          },
+          {
+            "name": "page_size",
+            "value": "1",
+            "enabled": false
+          },
+          {
+            "name": "piece",
+            "value": "1",
+            "enabled": false
+          },
+          {
+            "name": "fournisseur",
+            "value": "1",
+            "enabled": false
+          },
+          {
+            "name": "date_debut",
+            "value": "2026-12-01",
+            "enabled": false
+          },
+          {
+            "name": "date_fin",
+            "value": "2026-12-01",
+            "enabled": false
+          }
+        ],
+        "pathParams": [],
+        "auth": {
+          "type": "none"
+        },
+        "body": {
+          "type": "none"
+        }
+      },
+      {
+        "name": "[Achats] Créer un achat",
+        "method": "POST",
+        "url": "http://localhost:8000/api/achats/",
+        "headers": [
+          {
+            "name": "Authorization",
+            "value": "Bearer COLLER_LE_TOKEN_ICI",
+            "enabled": true
+          },
+          {
+            "name": "Content-Type",
+            "value": "application/json",
+            "enabled": true
+          }
+        ],
+        "queryParams": [],
+        "pathParams": [],
+        "auth": {
+          "type": "none"
+        },
+        "body": {
+          "type": "text",
+          "text": {
+            "format": "application/json",
+            "value": "{\n  \"piece\": 1,\n  \"fournisseur\": 1,\n  \"prix_achat\": 480,\n  \"date_achat\": \"2026-12-01\",\n  \"quantite\": 2\n}"
+          }
+        }
+      },
+      {
+        "name": "[Achats] Voir un achat",
+        "method": "GET",
+        "url": "http://localhost:8000/api/achats/:id/",
+        "headers": [
+          {
+            "name": "Authorization",
+            "value": "Bearer COLLER_LE_TOKEN_ICI",
+            "enabled": true
+          }
+        ],
+        "queryParams": [],
+        "pathParams": [
+          {
+            "name": "id",
+            "value": "1",
+            "enabled": true
+          }
+        ],
+        "auth": {
+          "type": "none"
+        },
+        "body": {
+          "type": "none"
+        }
+      },
+      {
+        "name": "[Nomenclature] Lister la nomenclature",
+        "method": "GET",
+        "url": "http://localhost:8000/api/nomenclature/",
+        "headers": [
+          {
+            "name": "Authorization",
+            "value": "Bearer COLLER_LE_TOKEN_ICI",
+            "enabled": true
+          }
+        ],
+        "queryParams": [
+          {
+            "name": "page",
+            "value": "1",
+            "enabled": false
+          },
+          {
+            "name": "page_size",
+            "value": "1",
+            "enabled": false
+          },
+          {
+            "name": "piece",
+            "value": "1",
+            "enabled": false
+          }
+        ],
+        "pathParams": [],
+        "auth": {
+          "type": "none"
+        },
+        "body": {
+          "type": "none"
+        }
+      },
+      {
+        "name": "[Nomenclature] Créer une composition de pièce",
+        "method": "POST",
+        "url": "http://localhost:8000/api/nomenclature/",
+        "headers": [
+          {
+            "name": "Authorization",
+            "value": "Bearer COLLER_LE_TOKEN_ICI",
+            "enabled": true
+          },
+          {
+            "name": "Content-Type",
+            "value": "application/json",
+            "enabled": true
+          }
+        ],
+        "queryParams": [],
+        "pathParams": [],
+        "auth": {
+          "type": "none"
+        },
+        "body": {
+          "type": "text",
+          "text": {
+            "format": "application/json",
+            "value": "{\n  \"piece_composee\": 1,\n  \"piece_composant\": 1,\n  \"quantite\": 2\n}"
+          }
+        }
+      },
+      {
+        "name": "[Nomenclature] Voir une composition de pièce",
+        "method": "GET",
+        "url": "http://localhost:8000/api/nomenclature/:id/",
+        "headers": [
+          {
+            "name": "Authorization",
+            "value": "Bearer COLLER_LE_TOKEN_ICI",
+            "enabled": true
+          }
+        ],
+        "queryParams": [],
+        "pathParams": [
+          {
+            "name": "id",
+            "value": "1",
+            "enabled": true
+          }
+        ],
+        "auth": {
+          "type": "none"
+        },
+        "body": {
+          "type": "none"
+        }
+      },
+      {
+        "name": "[Nomenclature] Remplacer une composition de pièce",
+        "method": "PUT",
+        "url": "http://localhost:8000/api/nomenclature/:id/",
+        "headers": [
+          {
+            "name": "Authorization",
+            "value": "Bearer COLLER_LE_TOKEN_ICI",
+            "enabled": true
+          },
+          {
+            "name": "Content-Type",
+            "value": "application/json",
+            "enabled": true
+          }
+        ],
+        "queryParams": [],
+        "pathParams": [
+          {
+            "name": "id",
+            "value": "1",
+            "enabled": true
+          }
+        ],
+        "auth": {
+          "type": "none"
+        },
+        "body": {
+          "type": "text",
+          "text": {
+            "format": "application/json",
+            "value": "{\n  \"piece_composee\": 1,\n  \"piece_composant\": 1,\n  \"quantite\": 2\n}"
+          }
+        }
+      },
+      {
+        "name": "[Nomenclature] Modifier une composition de pièce",
+        "method": "PATCH",
+        "url": "http://localhost:8000/api/nomenclature/:id/",
+        "headers": [
+          {
+            "name": "Authorization",
+            "value": "Bearer COLLER_LE_TOKEN_ICI",
+            "enabled": true
+          },
+          {
+            "name": "Content-Type",
+            "value": "application/json",
+            "enabled": true
+          }
+        ],
+        "queryParams": [],
+        "pathParams": [
+          {
+            "name": "id",
+            "value": "1",
+            "enabled": true
+          }
+        ],
+        "auth": {
+          "type": "none"
+        },
+        "body": {
+          "type": "text",
+          "text": {
+            "format": "application/json",
+            "value": "{\n  \"piece_composee\": 1,\n  \"piece_composant\": 1,\n  \"quantite\": 2\n}"
+          }
+        }
+      },
+      {
+        "name": "[Nomenclature] Supprimer une composition de pièce",
+        "method": "DELETE",
+        "url": "http://localhost:8000/api/nomenclature/:id/",
+        "headers": [
+          {
+            "name": "Authorization",
+            "value": "Bearer COLLER_LE_TOKEN_ICI",
+            "enabled": true
+          }
+        ],
+        "queryParams": [],
+        "pathParams": [
+          {
+            "name": "id",
+            "value": "1",
+            "enabled": true
+          }
+        ],
+        "auth": {
+          "type": "none"
+        },
+        "body": {
+          "type": "none"
+        }
+      },
+      {
+        "name": "[Machines] Lister les machines",
+        "method": "GET",
+        "url": "http://localhost:8000/api/machines/",
+        "headers": [
+          {
+            "name": "Authorization",
+            "value": "Bearer COLLER_LE_TOKEN_ICI",
+            "enabled": true
+          }
+        ],
+        "queryParams": [
+          {
+            "name": "page",
+            "value": "1",
+            "enabled": false
+          },
+          {
+            "name": "page_size",
+            "value": "1",
+            "enabled": false
+          },
+          {
+            "name": "ligne",
+            "value": "1",
+            "enabled": false
+          },
+          {
+            "name": "etat",
+            "value": "a_retirer",
+            "enabled": false
+          }
+        ],
+        "pathParams": [],
+        "auth": {
+          "type": "none"
+        },
+        "body": {
+          "type": "none"
+        }
+      },
+      {
+        "name": "[Machines] Créer une machine",
+        "method": "POST",
+        "url": "http://localhost:8000/api/machines/",
+        "headers": [
+          {
+            "name": "Authorization",
+            "value": "Bearer COLLER_LE_TOKEN_ICI",
+            "enabled": true
+          },
+          {
+            "name": "Content-Type",
+            "value": "application/json",
+            "enabled": true
+          }
+        ],
+        "queryParams": [],
+        "pathParams": [],
+        "auth": {
+          "type": "none"
+        },
+        "body": {
+          "type": "text",
+          "text": {
+            "format": "application/json",
+            "value": "{\n  \"code\": \"F01\",\n  \"designation\": \"Boîte de thon\",\n  \"numero_modele\": \"XR-200B\",\n  \"date_fabrication\": \"2018-06-15\",\n  \"etat\": \"en_service\",\n  \"ligne\": 1\n}"
+          }
+        }
+      },
+      {
+        "name": "[Machines] Voir une machine",
+        "method": "GET",
+        "url": "http://localhost:8000/api/machines/:id/",
+        "headers": [
+          {
+            "name": "Authorization",
+            "value": "Bearer COLLER_LE_TOKEN_ICI",
+            "enabled": true
+          }
+        ],
+        "queryParams": [],
+        "pathParams": [
+          {
+            "name": "id",
+            "value": "1",
+            "enabled": true
+          }
+        ],
+        "auth": {
+          "type": "none"
+        },
+        "body": {
+          "type": "none"
+        }
+      },
+      {
+        "name": "[Machines] Remplacer une machine",
+        "method": "PUT",
+        "url": "http://localhost:8000/api/machines/:id/",
+        "headers": [
+          {
+            "name": "Authorization",
+            "value": "Bearer COLLER_LE_TOKEN_ICI",
+            "enabled": true
+          },
+          {
+            "name": "Content-Type",
+            "value": "application/json",
+            "enabled": true
+          }
+        ],
+        "queryParams": [],
+        "pathParams": [
+          {
+            "name": "id",
+            "value": "1",
+            "enabled": true
+          }
+        ],
+        "auth": {
+          "type": "none"
+        },
+        "body": {
+          "type": "text",
+          "text": {
+            "format": "application/json",
+            "value": "{\n  \"code\": \"F01\",\n  \"designation\": \"Boîte de thon\",\n  \"numero_modele\": \"XR-200B\",\n  \"date_fabrication\": \"2018-06-15\",\n  \"etat\": \"en_service\",\n  \"ligne\": 1\n}"
+          }
+        }
+      },
+      {
+        "name": "[Machines] Modifier une machine",
+        "method": "PATCH",
+        "url": "http://localhost:8000/api/machines/:id/",
+        "headers": [
+          {
+            "name": "Authorization",
+            "value": "Bearer COLLER_LE_TOKEN_ICI",
+            "enabled": true
+          },
+          {
+            "name": "Content-Type",
+            "value": "application/json",
+            "enabled": true
+          }
+        ],
+        "queryParams": [],
+        "pathParams": [
+          {
+            "name": "id",
+            "value": "1",
+            "enabled": true
+          }
+        ],
+        "auth": {
+          "type": "none"
+        },
+        "body": {
+          "type": "text",
+          "text": {
+            "format": "application/json",
+            "value": "{\n  \"code\": \"F01\",\n  \"designation\": \"Boîte de thon\",\n  \"numero_modele\": \"XR-200B\",\n  \"date_fabrication\": \"2018-06-15\",\n  \"etat\": \"en_service\",\n  \"ligne\": 1\n}"
+          }
+        }
+      },
+      {
+        "name": "[Machines] Supprimer une machine",
+        "method": "DELETE",
+        "url": "http://localhost:8000/api/machines/:id/",
+        "headers": [
+          {
+            "name": "Authorization",
+            "value": "Bearer COLLER_LE_TOKEN_ICI",
+            "enabled": true
+          }
+        ],
+        "queryParams": [],
+        "pathParams": [
+          {
+            "name": "id",
+            "value": "1",
+            "enabled": true
+          }
+        ],
+        "auth": {
+          "type": "none"
+        },
+        "body": {
+          "type": "none"
+        }
+      },
+      {
+        "name": "[Maintenances] Lister les maintenances",
+        "method": "GET",
+        "url": "http://localhost:8000/api/maintenances/",
+        "headers": [
+          {
+            "name": "Authorization",
+            "value": "Bearer COLLER_LE_TOKEN_ICI",
+            "enabled": true
+          }
+        ],
+        "queryParams": [
+          {
+            "name": "page",
+            "value": "1",
+            "enabled": false
+          },
+          {
+            "name": "page_size",
+            "value": "1",
+            "enabled": false
+          },
+          {
+            "name": "machine",
+            "value": "1",
+            "enabled": false
+          },
+          {
+            "name": "ligne",
+            "value": "1",
+            "enabled": false
+          },
+          {
+            "name": "date_debut",
+            "value": "2026-12-01",
+            "enabled": false
+          },
+          {
+            "name": "date_fin",
+            "value": "2026-12-01",
+            "enabled": false
+          }
+        ],
+        "pathParams": [],
+        "auth": {
+          "type": "none"
+        },
+        "body": {
+          "type": "none"
+        }
+      },
+      {
+        "name": "[Maintenances] Créer une maintenance",
+        "method": "POST",
+        "url": "http://localhost:8000/api/maintenances/",
+        "headers": [
+          {
+            "name": "Authorization",
+            "value": "Bearer COLLER_LE_TOKEN_ICI",
+            "enabled": true
+          },
+          {
+            "name": "Content-Type",
+            "value": "application/json",
+            "enabled": true
+          }
+        ],
+        "queryParams": [],
+        "pathParams": [],
+        "auth": {
+          "type": "none"
+        },
+        "body": {
+          "type": "text",
+          "text": {
+            "format": "application/json",
+            "value": "{\n  \"machine\": 1,\n  \"debut\": \"2026-12-01T08:30:00Z\",\n  \"duree\": 90,\n  \"operateurs\": [\n    1\n  ],\n  \"etat_constate\": \"en_service\",\n  \"pieces_consommees\": [\n    {\n      \"piece\": 1,\n      \"quantite\": 2\n    }\n  ]\n}"
+          }
+        }
+      },
+      {
+        "name": "[Maintenances] Voir une maintenance",
+        "method": "GET",
+        "url": "http://localhost:8000/api/maintenances/:id/",
+        "headers": [
+          {
+            "name": "Authorization",
+            "value": "Bearer COLLER_LE_TOKEN_ICI",
+            "enabled": true
+          }
+        ],
+        "queryParams": [],
+        "pathParams": [
+          {
+            "name": "id",
+            "value": "1",
+            "enabled": true
+          }
+        ],
+        "auth": {
+          "type": "none"
+        },
+        "body": {
+          "type": "none"
+        }
+      },
+      {
+        "name": "[Maintenances] Remplacer une maintenance",
+        "method": "PUT",
+        "url": "http://localhost:8000/api/maintenances/:id/",
+        "headers": [
+          {
+            "name": "Authorization",
+            "value": "Bearer COLLER_LE_TOKEN_ICI",
+            "enabled": true
+          },
+          {
+            "name": "Content-Type",
+            "value": "application/json",
+            "enabled": true
+          }
+        ],
+        "queryParams": [],
+        "pathParams": [
+          {
+            "name": "id",
+            "value": "1",
+            "enabled": true
+          }
+        ],
+        "auth": {
+          "type": "none"
+        },
+        "body": {
+          "type": "text",
+          "text": {
+            "format": "application/json",
+            "value": "{\n  \"machine\": 1,\n  \"debut\": \"2026-12-01T08:30:00Z\",\n  \"duree\": 90,\n  \"operateurs\": [\n    1\n  ],\n  \"etat_constate\": \"en_service\",\n  \"pieces_consommees\": [\n    {\n      \"piece\": 1,\n      \"quantite\": 2\n    }\n  ]\n}"
+          }
+        }
+      },
+      {
+        "name": "[Maintenances] Modifier une maintenance",
+        "method": "PATCH",
+        "url": "http://localhost:8000/api/maintenances/:id/",
+        "headers": [
+          {
+            "name": "Authorization",
+            "value": "Bearer COLLER_LE_TOKEN_ICI",
+            "enabled": true
+          },
+          {
+            "name": "Content-Type",
+            "value": "application/json",
+            "enabled": true
+          }
+        ],
+        "queryParams": [],
+        "pathParams": [
+          {
+            "name": "id",
+            "value": "1",
+            "enabled": true
+          }
+        ],
+        "auth": {
+          "type": "none"
+        },
+        "body": {
+          "type": "text",
+          "text": {
+            "format": "application/json",
+            "value": "{\n  \"machine\": 1,\n  \"debut\": \"2026-12-01T08:30:00Z\",\n  \"duree\": 90,\n  \"operateurs\": [\n    1\n  ],\n  \"etat_constate\": \"en_service\",\n  \"pieces_consommees\": [\n    {\n      \"piece\": 1,\n      \"quantite\": 2\n    }\n  ]\n}"
+          }
+        }
+      }
+    ]
+  }
+}

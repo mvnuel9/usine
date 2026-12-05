@@ -11,7 +11,7 @@
 ## Modèles de l'énoncé
 - [ ] Atelier (numéro, libellé, un responsable)
 - [ ] Ligne de fabrication (numéro, nombre d'opérateurs nécessaires, atelier)
-- [ ] Produit (référence, désignation, prix de vente unitaire, stock)
+- [ ] Produit (référence, désignation, prix de vente unitaire en FCFA, entier, stock)
 - [ ] Équipe (numéro, libellé, un responsable)
 - [ ] Opérateur (matricule, nom, prénom, date d'entrée, équipe) et lien avec `User`
 - [ ] Lot de production (opérateurs, ligne, date, produit)
@@ -19,10 +19,10 @@
 - [ ] Incident (numéro, lot, type, temps d'arrêt)
 - [ ] Machine (appartient à une ligne)
 - [ ] Maintenance (machine, opérateurs, date et heure de début, durée)
-- [ ] Pièce (référence, libellé, prix unitaire HT, stock)
+- [ ] Pièce (référence, libellé, prix unitaire HT en FCFA, entier, stock)
 - [ ] Pièces consommées pendant une maintenance
 - [ ] Fournisseur (code, raison sociale, adresse, téléphone)
-- [ ] Prix et dates d'achat par pièce et fournisseur
+- [ ] Prix (FCFA, entier) et dates d'achat par pièce et fournisseur
 - [ ] Nomenclature (pièce composée de pièces, avec quantité)
 
 ## Permissions par objet
