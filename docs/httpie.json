@@ -17,23 +17,30 @@
         "name": "[Authentification] Se connecter",
         "method": "POST",
         "url": "http://localhost:8000/api/auth/login/",
-        "headers": [
-          {
-            "name": "Content-Type",
-            "value": "application/json",
-            "enabled": true
-          }
-        ],
+        "headers": [],
         "queryParams": [],
         "pathParams": [],
         "auth": {
           "type": "none"
         },
         "body": {
-          "type": "text",
-          "text": {
-            "format": "application/json",
-            "value": "{\n  \"email\": \"jean@usine.sn\",\n  \"password\": \"Str0ng-pass-123\"\n}"
+          "type": "form",
+          "form": {
+            "isMultipart": false,
+            "fields": [
+              {
+                "enabled": true,
+                "name": "email",
+                "type": "text",
+                "value": "jean@usine.sn"
+              },
+              {
+                "enabled": true,
+                "name": "password",
+                "type": "text",
+                "value": "Str0ng-pass-123"
+              }
+            ]
           }
         }
       },
@@ -66,11 +73,6 @@
             "name": "Authorization",
             "value": "Bearer COLLER_LE_TOKEN_ICI",
             "enabled": true
-          },
-          {
-            "name": "Content-Type",
-            "value": "application/json",
-            "enabled": true
           }
         ],
         "queryParams": [],
@@ -79,10 +81,23 @@
           "type": "none"
         },
         "body": {
-          "type": "text",
-          "text": {
-            "format": "application/json",
-            "value": "{\n  \"email\": \"jean@usine.sn\",\n  \"username\": \"jean\"\n}"
+          "type": "form",
+          "form": {
+            "isMultipart": false,
+            "fields": [
+              {
+                "enabled": true,
+                "name": "email",
+                "type": "text",
+                "value": "jean@usine.sn"
+              },
+              {
+                "enabled": true,
+                "name": "username",
+                "type": "text",
+                "value": "jean"
+              }
+            ]
           }
         }
       },
@@ -95,11 +110,6 @@
             "name": "Authorization",
             "value": "Bearer COLLER_LE_TOKEN_ICI",
             "enabled": true
-          },
-          {
-            "name": "Content-Type",
-            "value": "application/json",
-            "enabled": true
           }
         ],
         "queryParams": [],
@@ -108,10 +118,23 @@
           "type": "none"
         },
         "body": {
-          "type": "text",
-          "text": {
-            "format": "application/json",
-            "value": "{\n  \"email\": \"jean@usine.sn\",\n  \"username\": \"jean\"\n}"
+          "type": "form",
+          "form": {
+            "isMultipart": false,
+            "fields": [
+              {
+                "enabled": true,
+                "name": "email",
+                "type": "text",
+                "value": "jean@usine.sn"
+              },
+              {
+                "enabled": true,
+                "name": "username",
+                "type": "text",
+                "value": "jean"
+              }
+            ]
           }
         }
       },
@@ -124,11 +147,6 @@
             "name": "Authorization",
             "value": "Bearer COLLER_LE_TOKEN_ICI",
             "enabled": true
-          },
-          {
-            "name": "Content-Type",
-            "value": "application/json",
-            "enabled": true
           }
         ],
         "queryParams": [],
@@ -137,10 +155,23 @@
           "type": "none"
         },
         "body": {
-          "type": "text",
-          "text": {
-            "format": "application/json",
-            "value": "{\n  \"old_password\": \"Str0ng-pass-123\",\n  \"new_password\": \"Another-pass-456\"\n}"
+          "type": "form",
+          "form": {
+            "isMultipart": false,
+            "fields": [
+              {
+                "enabled": true,
+                "name": "old_password",
+                "type": "text",
+                "value": "Str0ng-pass-123"
+              },
+              {
+                "enabled": true,
+                "name": "new_password",
+                "type": "text",
+                "value": "Another-pass-456"
+              }
+            ]
           }
         }
       },
@@ -148,23 +179,24 @@
         "name": "[Authentification] Renouveler le token d'accès",
         "method": "POST",
         "url": "http://localhost:8000/api/auth/refresh/",
-        "headers": [
-          {
-            "name": "Content-Type",
-            "value": "application/json",
-            "enabled": true
-          }
-        ],
+        "headers": [],
         "queryParams": [],
         "pathParams": [],
         "auth": {
           "type": "none"
         },
         "body": {
-          "type": "text",
-          "text": {
-            "format": "application/json",
-            "value": "{\n  \"refresh\": \"eyJ...\"\n}"
+          "type": "form",
+          "form": {
+            "isMultipart": false,
+            "fields": [
+              {
+                "enabled": true,
+                "name": "refresh",
+                "type": "text",
+                "value": "eyJ..."
+              }
+            ]
           }
         }
       },
@@ -208,11 +240,6 @@
             "name": "Authorization",
             "value": "Bearer COLLER_LE_TOKEN_ICI",
             "enabled": true
-          },
-          {
-            "name": "Content-Type",
-            "value": "application/json",
-            "enabled": true
           }
         ],
         "queryParams": [],
@@ -221,10 +248,35 @@
           "type": "none"
         },
         "body": {
-          "type": "text",
-          "text": {
-            "format": "application/json",
-            "value": "{\n  \"email\": \"jean@usine.sn\",\n  \"username\": \"jean\",\n  \"password\": \"Str0ng-pass-123\",\n  \"role\": \"admin\"\n}"
+          "type": "form",
+          "form": {
+            "isMultipart": false,
+            "fields": [
+              {
+                "enabled": true,
+                "name": "email",
+                "type": "text",
+                "value": "jean@usine.sn"
+              },
+              {
+                "enabled": true,
+                "name": "username",
+                "type": "text",
+                "value": "jean"
+              },
+              {
+                "enabled": true,
+                "name": "password",
+                "type": "text",
+                "value": "Str0ng-pass-123"
+              },
+              {
+                "enabled": true,
+                "name": "role",
+                "type": "text",
+                "value": "admin"
+              }
+            ]
           }
         }
       },
@@ -263,11 +315,6 @@
             "name": "Authorization",
             "value": "Bearer COLLER_LE_TOKEN_ICI",
             "enabled": true
-          },
-          {
-            "name": "Content-Type",
-            "value": "application/json",
-            "enabled": true
           }
         ],
         "queryParams": [],
@@ -282,10 +329,35 @@
           "type": "none"
         },
         "body": {
-          "type": "text",
-          "text": {
-            "format": "application/json",
-            "value": "{\n  \"email\": \"jean@usine.sn\",\n  \"username\": \"jean\",\n  \"role\": \"admin\",\n  \"is_active\": true\n}"
+          "type": "form",
+          "form": {
+            "isMultipart": false,
+            "fields": [
+              {
+                "enabled": true,
+                "name": "email",
+                "type": "text",
+                "value": "jean@usine.sn"
+              },
+              {
+                "enabled": true,
+                "name": "username",
+                "type": "text",
+                "value": "jean"
+              },
+              {
+                "enabled": true,
+                "name": "role",
+                "type": "text",
+                "value": "admin"
+              },
+              {
+                "enabled": true,
+                "name": "is_active",
+                "type": "text",
+                "value": "true"
+              }
+            ]
           }
         }
       },
@@ -298,11 +370,6 @@
             "name": "Authorization",
             "value": "Bearer COLLER_LE_TOKEN_ICI",
             "enabled": true
-          },
-          {
-            "name": "Content-Type",
-            "value": "application/json",
-            "enabled": true
           }
         ],
         "queryParams": [],
@@ -317,10 +384,35 @@
           "type": "none"
         },
         "body": {
-          "type": "text",
-          "text": {
-            "format": "application/json",
-            "value": "{\n  \"email\": \"jean@usine.sn\",\n  \"username\": \"jean\",\n  \"role\": \"admin\",\n  \"is_active\": true\n}"
+          "type": "form",
+          "form": {
+            "isMultipart": false,
+            "fields": [
+              {
+                "enabled": true,
+                "name": "email",
+                "type": "text",
+                "value": "jean@usine.sn"
+              },
+              {
+                "enabled": true,
+                "name": "username",
+                "type": "text",
+                "value": "jean"
+              },
+              {
+                "enabled": true,
+                "name": "role",
+                "type": "text",
+                "value": "admin"
+              },
+              {
+                "enabled": true,
+                "name": "is_active",
+                "type": "text",
+                "value": "true"
+              }
+            ]
           }
         }
       },
@@ -390,11 +482,6 @@
             "name": "Authorization",
             "value": "Bearer COLLER_LE_TOKEN_ICI",
             "enabled": true
-          },
-          {
-            "name": "Content-Type",
-            "value": "application/json",
-            "enabled": true
           }
         ],
         "queryParams": [],
@@ -403,10 +490,29 @@
           "type": "none"
         },
         "body": {
-          "type": "text",
-          "text": {
-            "format": "application/json",
-            "value": "{\n  \"numero\": 1,\n  \"libelle\": \"Montage\",\n  \"responsable\": \"3fa85f64-5717-4562-b3fc-2c963f66afa6\"\n}"
+          "type": "form",
+          "form": {
+            "isMultipart": false,
+            "fields": [
+              {
+                "enabled": true,
+                "name": "numero",
+                "type": "text",
+                "value": "1"
+              },
+              {
+                "enabled": true,
+                "name": "libelle",
+                "type": "text",
+                "value": "Montage"
+              },
+              {
+                "enabled": true,
+                "name": "responsable",
+                "type": "text",
+                "value": "3fa85f64-5717-4562-b3fc-2c963f66afa6"
+              }
+            ]
           }
         }
       },
@@ -445,11 +551,6 @@
             "name": "Authorization",
             "value": "Bearer COLLER_LE_TOKEN_ICI",
             "enabled": true
-          },
-          {
-            "name": "Content-Type",
-            "value": "application/json",
-            "enabled": true
           }
         ],
         "queryParams": [],
@@ -464,10 +565,29 @@
           "type": "none"
         },
         "body": {
-          "type": "text",
-          "text": {
-            "format": "application/json",
-            "value": "{\n  \"numero\": 1,\n  \"libelle\": \"Montage\",\n  \"responsable\": \"3fa85f64-5717-4562-b3fc-2c963f66afa6\"\n}"
+          "type": "form",
+          "form": {
+            "isMultipart": false,
+            "fields": [
+              {
+                "enabled": true,
+                "name": "numero",
+                "type": "text",
+                "value": "1"
+              },
+              {
+                "enabled": true,
+                "name": "libelle",
+                "type": "text",
+                "value": "Montage"
+              },
+              {
+                "enabled": true,
+                "name": "responsable",
+                "type": "text",
+                "value": "3fa85f64-5717-4562-b3fc-2c963f66afa6"
+              }
+            ]
           }
         }
       },
@@ -480,11 +600,6 @@
             "name": "Authorization",
             "value": "Bearer COLLER_LE_TOKEN_ICI",
             "enabled": true
-          },
-          {
-            "name": "Content-Type",
-            "value": "application/json",
-            "enabled": true
           }
         ],
         "queryParams": [],
@@ -499,10 +614,29 @@
           "type": "none"
         },
         "body": {
-          "type": "text",
-          "text": {
-            "format": "application/json",
-            "value": "{\n  \"numero\": 1,\n  \"libelle\": \"Montage\",\n  \"responsable\": \"3fa85f64-5717-4562-b3fc-2c963f66afa6\"\n}"
+          "type": "form",
+          "form": {
+            "isMultipart": false,
+            "fields": [
+              {
+                "enabled": true,
+                "name": "numero",
+                "type": "text",
+                "value": "1"
+              },
+              {
+                "enabled": true,
+                "name": "libelle",
+                "type": "text",
+                "value": "Montage"
+              },
+              {
+                "enabled": true,
+                "name": "responsable",
+                "type": "text",
+                "value": "3fa85f64-5717-4562-b3fc-2c963f66afa6"
+              }
+            ]
           }
         }
       },
@@ -572,11 +706,6 @@
             "name": "Authorization",
             "value": "Bearer COLLER_LE_TOKEN_ICI",
             "enabled": true
-          },
-          {
-            "name": "Content-Type",
-            "value": "application/json",
-            "enabled": true
           }
         ],
         "queryParams": [],
@@ -585,10 +714,29 @@
           "type": "none"
         },
         "body": {
-          "type": "text",
-          "text": {
-            "format": "application/json",
-            "value": "{\n  \"numero\": 1,\n  \"nb_operateurs\": 4,\n  \"atelier\": 1\n}"
+          "type": "form",
+          "form": {
+            "isMultipart": false,
+            "fields": [
+              {
+                "enabled": true,
+                "name": "numero",
+                "type": "text",
+                "value": "1"
+              },
+              {
+                "enabled": true,
+                "name": "nb_operateurs",
+                "type": "text",
+                "value": "4"
+              },
+              {
+                "enabled": true,
+                "name": "atelier",
+                "type": "text",
+                "value": "1"
+              }
+            ]
           }
         }
       },
@@ -627,11 +775,6 @@
             "name": "Authorization",
             "value": "Bearer COLLER_LE_TOKEN_ICI",
             "enabled": true
-          },
-          {
-            "name": "Content-Type",
-            "value": "application/json",
-            "enabled": true
           }
         ],
         "queryParams": [],
@@ -646,10 +789,29 @@
           "type": "none"
         },
         "body": {
-          "type": "text",
-          "text": {
-            "format": "application/json",
-            "value": "{\n  \"numero\": 1,\n  \"nb_operateurs\": 4,\n  \"atelier\": 1\n}"
+          "type": "form",
+          "form": {
+            "isMultipart": false,
+            "fields": [
+              {
+                "enabled": true,
+                "name": "numero",
+                "type": "text",
+                "value": "1"
+              },
+              {
+                "enabled": true,
+                "name": "nb_operateurs",
+                "type": "text",
+                "value": "4"
+              },
+              {
+                "enabled": true,
+                "name": "atelier",
+                "type": "text",
+                "value": "1"
+              }
+            ]
           }
         }
       },
@@ -662,11 +824,6 @@
             "name": "Authorization",
             "value": "Bearer COLLER_LE_TOKEN_ICI",
             "enabled": true
-          },
-          {
-            "name": "Content-Type",
-            "value": "application/json",
-            "enabled": true
           }
         ],
         "queryParams": [],
@@ -681,10 +838,29 @@
           "type": "none"
         },
         "body": {
-          "type": "text",
-          "text": {
-            "format": "application/json",
-            "value": "{\n  \"numero\": 1,\n  \"nb_operateurs\": 4,\n  \"atelier\": 1\n}"
+          "type": "form",
+          "form": {
+            "isMultipart": false,
+            "fields": [
+              {
+                "enabled": true,
+                "name": "numero",
+                "type": "text",
+                "value": "1"
+              },
+              {
+                "enabled": true,
+                "name": "nb_operateurs",
+                "type": "text",
+                "value": "4"
+              },
+              {
+                "enabled": true,
+                "name": "atelier",
+                "type": "text",
+                "value": "1"
+              }
+            ]
           }
         }
       },
@@ -754,11 +930,6 @@
             "name": "Authorization",
             "value": "Bearer COLLER_LE_TOKEN_ICI",
             "enabled": true
-          },
-          {
-            "name": "Content-Type",
-            "value": "application/json",
-            "enabled": true
           }
         ],
         "queryParams": [],
@@ -767,10 +938,29 @@
           "type": "none"
         },
         "body": {
-          "type": "text",
-          "text": {
-            "format": "application/json",
-            "value": "{\n  \"numero\": 1,\n  \"libelle\": \"Montage\",\n  \"responsable\": \"3fa85f64-5717-4562-b3fc-2c963f66afa6\"\n}"
+          "type": "form",
+          "form": {
+            "isMultipart": false,
+            "fields": [
+              {
+                "enabled": true,
+                "name": "numero",
+                "type": "text",
+                "value": "1"
+              },
+              {
+                "enabled": true,
+                "name": "libelle",
+                "type": "text",
+                "value": "Montage"
+              },
+              {
+                "enabled": true,
+                "name": "responsable",
+                "type": "text",
+                "value": "3fa85f64-5717-4562-b3fc-2c963f66afa6"
+              }
+            ]
           }
         }
       },
@@ -809,11 +999,6 @@
             "name": "Authorization",
             "value": "Bearer COLLER_LE_TOKEN_ICI",
             "enabled": true
-          },
-          {
-            "name": "Content-Type",
-            "value": "application/json",
-            "enabled": true
           }
         ],
         "queryParams": [],
@@ -828,10 +1013,29 @@
           "type": "none"
         },
         "body": {
-          "type": "text",
-          "text": {
-            "format": "application/json",
-            "value": "{\n  \"numero\": 1,\n  \"libelle\": \"Montage\",\n  \"responsable\": \"3fa85f64-5717-4562-b3fc-2c963f66afa6\"\n}"
+          "type": "form",
+          "form": {
+            "isMultipart": false,
+            "fields": [
+              {
+                "enabled": true,
+                "name": "numero",
+                "type": "text",
+                "value": "1"
+              },
+              {
+                "enabled": true,
+                "name": "libelle",
+                "type": "text",
+                "value": "Montage"
+              },
+              {
+                "enabled": true,
+                "name": "responsable",
+                "type": "text",
+                "value": "3fa85f64-5717-4562-b3fc-2c963f66afa6"
+              }
+            ]
           }
         }
       },
@@ -844,11 +1048,6 @@
             "name": "Authorization",
             "value": "Bearer COLLER_LE_TOKEN_ICI",
             "enabled": true
-          },
-          {
-            "name": "Content-Type",
-            "value": "application/json",
-            "enabled": true
           }
         ],
         "queryParams": [],
@@ -863,10 +1062,29 @@
           "type": "none"
         },
         "body": {
-          "type": "text",
-          "text": {
-            "format": "application/json",
-            "value": "{\n  \"numero\": 1,\n  \"libelle\": \"Montage\",\n  \"responsable\": \"3fa85f64-5717-4562-b3fc-2c963f66afa6\"\n}"
+          "type": "form",
+          "form": {
+            "isMultipart": false,
+            "fields": [
+              {
+                "enabled": true,
+                "name": "numero",
+                "type": "text",
+                "value": "1"
+              },
+              {
+                "enabled": true,
+                "name": "libelle",
+                "type": "text",
+                "value": "Montage"
+              },
+              {
+                "enabled": true,
+                "name": "responsable",
+                "type": "text",
+                "value": "3fa85f64-5717-4562-b3fc-2c963f66afa6"
+              }
+            ]
           }
         }
       },
@@ -936,11 +1154,6 @@
             "name": "Authorization",
             "value": "Bearer COLLER_LE_TOKEN_ICI",
             "enabled": true
-          },
-          {
-            "name": "Content-Type",
-            "value": "application/json",
-            "enabled": true
           }
         ],
         "queryParams": [],
@@ -949,10 +1162,47 @@
           "type": "none"
         },
         "body": {
-          "type": "text",
-          "text": {
-            "format": "application/json",
-            "value": "{\n  \"matricule\": \"OP-001\",\n  \"nom\": \"Diop\",\n  \"prenom\": \"Awa\",\n  \"date_entree\": \"2024-01-15\",\n  \"equipe\": 1,\n  \"user\": \"3fa85f64-5717-4562-b3fc-2c963f66afa6\"\n}"
+          "type": "form",
+          "form": {
+            "isMultipart": false,
+            "fields": [
+              {
+                "enabled": true,
+                "name": "matricule",
+                "type": "text",
+                "value": "OP-001"
+              },
+              {
+                "enabled": true,
+                "name": "nom",
+                "type": "text",
+                "value": "Diop"
+              },
+              {
+                "enabled": true,
+                "name": "prenom",
+                "type": "text",
+                "value": "Awa"
+              },
+              {
+                "enabled": true,
+                "name": "date_entree",
+                "type": "text",
+                "value": "2024-01-15"
+              },
+              {
+                "enabled": true,
+                "name": "equipe",
+                "type": "text",
+                "value": "1"
+              },
+              {
+                "enabled": true,
+                "name": "user",
+                "type": "text",
+                "value": "3fa85f64-5717-4562-b3fc-2c963f66afa6"
+              }
+            ]
           }
         }
       },
@@ -991,11 +1241,6 @@
             "name": "Authorization",
             "value": "Bearer COLLER_LE_TOKEN_ICI",
             "enabled": true
-          },
-          {
-            "name": "Content-Type",
-            "value": "application/json",
-            "enabled": true
           }
         ],
         "queryParams": [],
@@ -1010,10 +1255,47 @@
           "type": "none"
         },
         "body": {
-          "type": "text",
-          "text": {
-            "format": "application/json",
-            "value": "{\n  \"matricule\": \"OP-001\",\n  \"nom\": \"Diop\",\n  \"prenom\": \"Awa\",\n  \"date_entree\": \"2024-01-15\",\n  \"equipe\": 1,\n  \"user\": \"3fa85f64-5717-4562-b3fc-2c963f66afa6\"\n}"
+          "type": "form",
+          "form": {
+            "isMultipart": false,
+            "fields": [
+              {
+                "enabled": true,
+                "name": "matricule",
+                "type": "text",
+                "value": "OP-001"
+              },
+              {
+                "enabled": true,
+                "name": "nom",
+                "type": "text",
+                "value": "Diop"
+              },
+              {
+                "enabled": true,
+                "name": "prenom",
+                "type": "text",
+                "value": "Awa"
+              },
+              {
+                "enabled": true,
+                "name": "date_entree",
+                "type": "text",
+                "value": "2024-01-15"
+              },
+              {
+                "enabled": true,
+                "name": "equipe",
+                "type": "text",
+                "value": "1"
+              },
+              {
+                "enabled": true,
+                "name": "user",
+                "type": "text",
+                "value": "3fa85f64-5717-4562-b3fc-2c963f66afa6"
+              }
+            ]
           }
         }
       },
@@ -1026,11 +1308,6 @@
             "name": "Authorization",
             "value": "Bearer COLLER_LE_TOKEN_ICI",
             "enabled": true
-          },
-          {
-            "name": "Content-Type",
-            "value": "application/json",
-            "enabled": true
           }
         ],
         "queryParams": [],
@@ -1045,10 +1322,47 @@
           "type": "none"
         },
         "body": {
-          "type": "text",
-          "text": {
-            "format": "application/json",
-            "value": "{\n  \"matricule\": \"OP-001\",\n  \"nom\": \"Diop\",\n  \"prenom\": \"Awa\",\n  \"date_entree\": \"2024-01-15\",\n  \"equipe\": 1,\n  \"user\": \"3fa85f64-5717-4562-b3fc-2c963f66afa6\"\n}"
+          "type": "form",
+          "form": {
+            "isMultipart": false,
+            "fields": [
+              {
+                "enabled": true,
+                "name": "matricule",
+                "type": "text",
+                "value": "OP-001"
+              },
+              {
+                "enabled": true,
+                "name": "nom",
+                "type": "text",
+                "value": "Diop"
+              },
+              {
+                "enabled": true,
+                "name": "prenom",
+                "type": "text",
+                "value": "Awa"
+              },
+              {
+                "enabled": true,
+                "name": "date_entree",
+                "type": "text",
+                "value": "2024-01-15"
+              },
+              {
+                "enabled": true,
+                "name": "equipe",
+                "type": "text",
+                "value": "1"
+              },
+              {
+                "enabled": true,
+                "name": "user",
+                "type": "text",
+                "value": "3fa85f64-5717-4562-b3fc-2c963f66afa6"
+              }
+            ]
           }
         }
       },
@@ -1118,11 +1432,6 @@
             "name": "Authorization",
             "value": "Bearer COLLER_LE_TOKEN_ICI",
             "enabled": true
-          },
-          {
-            "name": "Content-Type",
-            "value": "application/json",
-            "enabled": true
           }
         ],
         "queryParams": [],
@@ -1131,10 +1440,35 @@
           "type": "none"
         },
         "body": {
-          "type": "text",
-          "text": {
-            "format": "application/json",
-            "value": "{\n  \"reference\": \"REF-001\",\n  \"designation\": \"Boîte de thon\",\n  \"prix_vente\": 500,\n  \"quantite_stock\": 10\n}"
+          "type": "form",
+          "form": {
+            "isMultipart": false,
+            "fields": [
+              {
+                "enabled": true,
+                "name": "reference",
+                "type": "text",
+                "value": "REF-001"
+              },
+              {
+                "enabled": true,
+                "name": "designation",
+                "type": "text",
+                "value": "Boîte de thon"
+              },
+              {
+                "enabled": true,
+                "name": "prix_vente",
+                "type": "text",
+                "value": "500"
+              },
+              {
+                "enabled": true,
+                "name": "quantite_stock",
+                "type": "text",
+                "value": "10"
+              }
+            ]
           }
         }
       },
@@ -1173,11 +1507,6 @@
             "name": "Authorization",
             "value": "Bearer COLLER_LE_TOKEN_ICI",
             "enabled": true
-          },
-          {
-            "name": "Content-Type",
-            "value": "application/json",
-            "enabled": true
           }
         ],
         "queryParams": [],
@@ -1192,10 +1521,35 @@
           "type": "none"
         },
         "body": {
-          "type": "text",
-          "text": {
-            "format": "application/json",
-            "value": "{\n  \"reference\": \"REF-001\",\n  \"designation\": \"Boîte de thon\",\n  \"prix_vente\": 500,\n  \"quantite_stock\": 10\n}"
+          "type": "form",
+          "form": {
+            "isMultipart": false,
+            "fields": [
+              {
+                "enabled": true,
+                "name": "reference",
+                "type": "text",
+                "value": "REF-001"
+              },
+              {
+                "enabled": true,
+                "name": "designation",
+                "type": "text",
+                "value": "Boîte de thon"
+              },
+              {
+                "enabled": true,
+                "name": "prix_vente",
+                "type": "text",
+                "value": "500"
+              },
+              {
+                "enabled": true,
+                "name": "quantite_stock",
+                "type": "text",
+                "value": "10"
+              }
+            ]
           }
         }
       },
@@ -1208,11 +1562,6 @@
             "name": "Authorization",
             "value": "Bearer COLLER_LE_TOKEN_ICI",
             "enabled": true
-          },
-          {
-            "name": "Content-Type",
-            "value": "application/json",
-            "enabled": true
           }
         ],
         "queryParams": [],
@@ -1227,10 +1576,35 @@
           "type": "none"
         },
         "body": {
-          "type": "text",
-          "text": {
-            "format": "application/json",
-            "value": "{\n  \"reference\": \"REF-001\",\n  \"designation\": \"Boîte de thon\",\n  \"prix_vente\": 500,\n  \"quantite_stock\": 10\n}"
+          "type": "form",
+          "form": {
+            "isMultipart": false,
+            "fields": [
+              {
+                "enabled": true,
+                "name": "reference",
+                "type": "text",
+                "value": "REF-001"
+              },
+              {
+                "enabled": true,
+                "name": "designation",
+                "type": "text",
+                "value": "Boîte de thon"
+              },
+              {
+                "enabled": true,
+                "name": "prix_vente",
+                "type": "text",
+                "value": "500"
+              },
+              {
+                "enabled": true,
+                "name": "quantite_stock",
+                "type": "text",
+                "value": "10"
+              }
+            ]
           }
         }
       },
@@ -1320,11 +1694,6 @@
             "name": "Authorization",
             "value": "Bearer COLLER_LE_TOKEN_ICI",
             "enabled": true
-          },
-          {
-            "name": "Content-Type",
-            "value": "application/json",
-            "enabled": true
           }
         ],
         "queryParams": [],
@@ -1333,10 +1702,41 @@
           "type": "none"
         },
         "body": {
-          "type": "text",
-          "text": {
-            "format": "application/json",
-            "value": "{\n  \"numero\": 1,\n  \"date_production\": \"2026-12-01\",\n  \"ligne\": 1,\n  \"produit\": 1,\n  \"ouvriers\": [\n    1\n  ]\n}"
+          "type": "form",
+          "form": {
+            "isMultipart": false,
+            "fields": [
+              {
+                "enabled": true,
+                "name": "numero",
+                "type": "text",
+                "value": "1"
+              },
+              {
+                "enabled": true,
+                "name": "date_production",
+                "type": "text",
+                "value": "2026-12-01"
+              },
+              {
+                "enabled": true,
+                "name": "ligne",
+                "type": "text",
+                "value": "1"
+              },
+              {
+                "enabled": true,
+                "name": "produit",
+                "type": "text",
+                "value": "1"
+              },
+              {
+                "enabled": true,
+                "name": "ouvriers",
+                "type": "text",
+                "value": "1"
+              }
+            ]
           }
         }
       },
@@ -1375,11 +1775,6 @@
             "name": "Authorization",
             "value": "Bearer COLLER_LE_TOKEN_ICI",
             "enabled": true
-          },
-          {
-            "name": "Content-Type",
-            "value": "application/json",
-            "enabled": true
           }
         ],
         "queryParams": [],
@@ -1394,10 +1789,41 @@
           "type": "none"
         },
         "body": {
-          "type": "text",
-          "text": {
-            "format": "application/json",
-            "value": "{\n  \"numero\": 1,\n  \"date_production\": \"2026-12-01\",\n  \"ligne\": 1,\n  \"produit\": 1,\n  \"ouvriers\": [\n    1\n  ]\n}"
+          "type": "form",
+          "form": {
+            "isMultipart": false,
+            "fields": [
+              {
+                "enabled": true,
+                "name": "numero",
+                "type": "text",
+                "value": "1"
+              },
+              {
+                "enabled": true,
+                "name": "date_production",
+                "type": "text",
+                "value": "2026-12-01"
+              },
+              {
+                "enabled": true,
+                "name": "ligne",
+                "type": "text",
+                "value": "1"
+              },
+              {
+                "enabled": true,
+                "name": "produit",
+                "type": "text",
+                "value": "1"
+              },
+              {
+                "enabled": true,
+                "name": "ouvriers",
+                "type": "text",
+                "value": "1"
+              }
+            ]
           }
         }
       },
@@ -1410,11 +1836,6 @@
             "name": "Authorization",
             "value": "Bearer COLLER_LE_TOKEN_ICI",
             "enabled": true
-          },
-          {
-            "name": "Content-Type",
-            "value": "application/json",
-            "enabled": true
           }
         ],
         "queryParams": [],
@@ -1429,10 +1850,41 @@
           "type": "none"
         },
         "body": {
-          "type": "text",
-          "text": {
-            "format": "application/json",
-            "value": "{\n  \"numero\": 1,\n  \"date_production\": \"2026-12-01\",\n  \"ligne\": 1,\n  \"produit\": 1,\n  \"ouvriers\": [\n    1\n  ]\n}"
+          "type": "form",
+          "form": {
+            "isMultipart": false,
+            "fields": [
+              {
+                "enabled": true,
+                "name": "numero",
+                "type": "text",
+                "value": "1"
+              },
+              {
+                "enabled": true,
+                "name": "date_production",
+                "type": "text",
+                "value": "2026-12-01"
+              },
+              {
+                "enabled": true,
+                "name": "ligne",
+                "type": "text",
+                "value": "1"
+              },
+              {
+                "enabled": true,
+                "name": "produit",
+                "type": "text",
+                "value": "1"
+              },
+              {
+                "enabled": true,
+                "name": "ouvriers",
+                "type": "text",
+                "value": "1"
+              }
+            ]
           }
         }
       },
@@ -1502,11 +1954,6 @@
             "name": "Authorization",
             "value": "Bearer COLLER_LE_TOKEN_ICI",
             "enabled": true
-          },
-          {
-            "name": "Content-Type",
-            "value": "application/json",
-            "enabled": true
           }
         ],
         "queryParams": [],
@@ -1515,10 +1962,23 @@
           "type": "none"
         },
         "body": {
-          "type": "text",
-          "text": {
-            "format": "application/json",
-            "value": "{\n  \"code\": \"F01\",\n  \"libelle\": \"Montage\"\n}"
+          "type": "form",
+          "form": {
+            "isMultipart": false,
+            "fields": [
+              {
+                "enabled": true,
+                "name": "code",
+                "type": "text",
+                "value": "F01"
+              },
+              {
+                "enabled": true,
+                "name": "libelle",
+                "type": "text",
+                "value": "Montage"
+              }
+            ]
           }
         }
       },
@@ -1557,11 +2017,6 @@
             "name": "Authorization",
             "value": "Bearer COLLER_LE_TOKEN_ICI",
             "enabled": true
-          },
-          {
-            "name": "Content-Type",
-            "value": "application/json",
-            "enabled": true
           }
         ],
         "queryParams": [],
@@ -1576,10 +2031,23 @@
           "type": "none"
         },
         "body": {
-          "type": "text",
-          "text": {
-            "format": "application/json",
-            "value": "{\n  \"code\": \"F01\",\n  \"libelle\": \"Montage\"\n}"
+          "type": "form",
+          "form": {
+            "isMultipart": false,
+            "fields": [
+              {
+                "enabled": true,
+                "name": "code",
+                "type": "text",
+                "value": "F01"
+              },
+              {
+                "enabled": true,
+                "name": "libelle",
+                "type": "text",
+                "value": "Montage"
+              }
+            ]
           }
         }
       },
@@ -1592,11 +2060,6 @@
             "name": "Authorization",
             "value": "Bearer COLLER_LE_TOKEN_ICI",
             "enabled": true
-          },
-          {
-            "name": "Content-Type",
-            "value": "application/json",
-            "enabled": true
           }
         ],
         "queryParams": [],
@@ -1611,10 +2074,23 @@
           "type": "none"
         },
         "body": {
-          "type": "text",
-          "text": {
-            "format": "application/json",
-            "value": "{\n  \"code\": \"F01\",\n  \"libelle\": \"Montage\"\n}"
+          "type": "form",
+          "form": {
+            "isMultipart": false,
+            "fields": [
+              {
+                "enabled": true,
+                "name": "code",
+                "type": "text",
+                "value": "F01"
+              },
+              {
+                "enabled": true,
+                "name": "libelle",
+                "type": "text",
+                "value": "Montage"
+              }
+            ]
           }
         }
       },
@@ -1689,11 +2165,6 @@
             "name": "Authorization",
             "value": "Bearer COLLER_LE_TOKEN_ICI",
             "enabled": true
-          },
-          {
-            "name": "Content-Type",
-            "value": "application/json",
-            "enabled": true
           }
         ],
         "queryParams": [],
@@ -1702,10 +2173,35 @@
           "type": "none"
         },
         "body": {
-          "type": "text",
-          "text": {
-            "format": "application/json",
-            "value": "{\n  \"numero\": 1,\n  \"lot\": 1,\n  \"type_incident\": 1,\n  \"temps_arret\": 45\n}"
+          "type": "form",
+          "form": {
+            "isMultipart": false,
+            "fields": [
+              {
+                "enabled": true,
+                "name": "numero",
+                "type": "text",
+                "value": "1"
+              },
+              {
+                "enabled": true,
+                "name": "lot",
+                "type": "text",
+                "value": "1"
+              },
+              {
+                "enabled": true,
+                "name": "type_incident",
+                "type": "text",
+                "value": "1"
+              },
+              {
+                "enabled": true,
+                "name": "temps_arret",
+                "type": "text",
+                "value": "45"
+              }
+            ]
           }
         }
       },
@@ -1744,11 +2240,6 @@
             "name": "Authorization",
             "value": "Bearer COLLER_LE_TOKEN_ICI",
             "enabled": true
-          },
-          {
-            "name": "Content-Type",
-            "value": "application/json",
-            "enabled": true
           }
         ],
         "queryParams": [],
@@ -1763,10 +2254,35 @@
           "type": "none"
         },
         "body": {
-          "type": "text",
-          "text": {
-            "format": "application/json",
-            "value": "{\n  \"numero\": 1,\n  \"lot\": 1,\n  \"type_incident\": 1,\n  \"temps_arret\": 45\n}"
+          "type": "form",
+          "form": {
+            "isMultipart": false,
+            "fields": [
+              {
+                "enabled": true,
+                "name": "numero",
+                "type": "text",
+                "value": "1"
+              },
+              {
+                "enabled": true,
+                "name": "lot",
+                "type": "text",
+                "value": "1"
+              },
+              {
+                "enabled": true,
+                "name": "type_incident",
+                "type": "text",
+                "value": "1"
+              },
+              {
+                "enabled": true,
+                "name": "temps_arret",
+                "type": "text",
+                "value": "45"
+              }
+            ]
           }
         }
       },
@@ -1779,11 +2295,6 @@
             "name": "Authorization",
             "value": "Bearer COLLER_LE_TOKEN_ICI",
             "enabled": true
-          },
-          {
-            "name": "Content-Type",
-            "value": "application/json",
-            "enabled": true
           }
         ],
         "queryParams": [],
@@ -1798,10 +2309,35 @@
           "type": "none"
         },
         "body": {
-          "type": "text",
-          "text": {
-            "format": "application/json",
-            "value": "{\n  \"numero\": 1,\n  \"lot\": 1,\n  \"type_incident\": 1,\n  \"temps_arret\": 45\n}"
+          "type": "form",
+          "form": {
+            "isMultipart": false,
+            "fields": [
+              {
+                "enabled": true,
+                "name": "numero",
+                "type": "text",
+                "value": "1"
+              },
+              {
+                "enabled": true,
+                "name": "lot",
+                "type": "text",
+                "value": "1"
+              },
+              {
+                "enabled": true,
+                "name": "type_incident",
+                "type": "text",
+                "value": "1"
+              },
+              {
+                "enabled": true,
+                "name": "temps_arret",
+                "type": "text",
+                "value": "45"
+              }
+            ]
           }
         }
       },
@@ -1871,11 +2407,6 @@
             "name": "Authorization",
             "value": "Bearer COLLER_LE_TOKEN_ICI",
             "enabled": true
-          },
-          {
-            "name": "Content-Type",
-            "value": "application/json",
-            "enabled": true
           }
         ],
         "queryParams": [],
@@ -1884,10 +2415,35 @@
           "type": "none"
         },
         "body": {
-          "type": "text",
-          "text": {
-            "format": "application/json",
-            "value": "{\n  \"code\": \"F01\",\n  \"raison_sociale\": \"Métal SA\",\n  \"adresse\": \"Dakar\",\n  \"telephone\": \"+221 77 000 00 00\"\n}"
+          "type": "form",
+          "form": {
+            "isMultipart": false,
+            "fields": [
+              {
+                "enabled": true,
+                "name": "code",
+                "type": "text",
+                "value": "F01"
+              },
+              {
+                "enabled": true,
+                "name": "raison_sociale",
+                "type": "text",
+                "value": "Métal SA"
+              },
+              {
+                "enabled": true,
+                "name": "adresse",
+                "type": "text",
+                "value": "Dakar"
+              },
+              {
+                "enabled": true,
+                "name": "telephone",
+                "type": "text",
+                "value": "+221 77 000 00 00"
+              }
+            ]
           }
         }
       },
@@ -1926,11 +2482,6 @@
             "name": "Authorization",
             "value": "Bearer COLLER_LE_TOKEN_ICI",
             "enabled": true
-          },
-          {
-            "name": "Content-Type",
-            "value": "application/json",
-            "enabled": true
           }
         ],
         "queryParams": [],
@@ -1945,10 +2496,35 @@
           "type": "none"
         },
         "body": {
-          "type": "text",
-          "text": {
-            "format": "application/json",
-            "value": "{\n  \"code\": \"F01\",\n  \"raison_sociale\": \"Métal SA\",\n  \"adresse\": \"Dakar\",\n  \"telephone\": \"+221 77 000 00 00\"\n}"
+          "type": "form",
+          "form": {
+            "isMultipart": false,
+            "fields": [
+              {
+                "enabled": true,
+                "name": "code",
+                "type": "text",
+                "value": "F01"
+              },
+              {
+                "enabled": true,
+                "name": "raison_sociale",
+                "type": "text",
+                "value": "Métal SA"
+              },
+              {
+                "enabled": true,
+                "name": "adresse",
+                "type": "text",
+                "value": "Dakar"
+              },
+              {
+                "enabled": true,
+                "name": "telephone",
+                "type": "text",
+                "value": "+221 77 000 00 00"
+              }
+            ]
           }
         }
       },
@@ -1961,11 +2537,6 @@
             "name": "Authorization",
             "value": "Bearer COLLER_LE_TOKEN_ICI",
             "enabled": true
-          },
-          {
-            "name": "Content-Type",
-            "value": "application/json",
-            "enabled": true
           }
         ],
         "queryParams": [],
@@ -1980,10 +2551,35 @@
           "type": "none"
         },
         "body": {
-          "type": "text",
-          "text": {
-            "format": "application/json",
-            "value": "{\n  \"code\": \"F01\",\n  \"raison_sociale\": \"Métal SA\",\n  \"adresse\": \"Dakar\",\n  \"telephone\": \"+221 77 000 00 00\"\n}"
+          "type": "form",
+          "form": {
+            "isMultipart": false,
+            "fields": [
+              {
+                "enabled": true,
+                "name": "code",
+                "type": "text",
+                "value": "F01"
+              },
+              {
+                "enabled": true,
+                "name": "raison_sociale",
+                "type": "text",
+                "value": "Métal SA"
+              },
+              {
+                "enabled": true,
+                "name": "adresse",
+                "type": "text",
+                "value": "Dakar"
+              },
+              {
+                "enabled": true,
+                "name": "telephone",
+                "type": "text",
+                "value": "+221 77 000 00 00"
+              }
+            ]
           }
         }
       },
@@ -2058,11 +2654,6 @@
             "name": "Authorization",
             "value": "Bearer COLLER_LE_TOKEN_ICI",
             "enabled": true
-          },
-          {
-            "name": "Content-Type",
-            "value": "application/json",
-            "enabled": true
           }
         ],
         "queryParams": [],
@@ -2071,10 +2662,35 @@
           "type": "none"
         },
         "body": {
-          "type": "text",
-          "text": {
-            "format": "application/json",
-            "value": "{\n  \"reference\": \"REF-001\",\n  \"libelle\": \"Montage\",\n  \"prix_unitaire_ht\": 2500,\n  \"quantite_stock\": 10\n}"
+          "type": "form",
+          "form": {
+            "isMultipart": false,
+            "fields": [
+              {
+                "enabled": true,
+                "name": "reference",
+                "type": "text",
+                "value": "REF-001"
+              },
+              {
+                "enabled": true,
+                "name": "libelle",
+                "type": "text",
+                "value": "Montage"
+              },
+              {
+                "enabled": true,
+                "name": "prix_unitaire_ht",
+                "type": "text",
+                "value": "2500"
+              },
+              {
+                "enabled": true,
+                "name": "quantite_stock",
+                "type": "text",
+                "value": "10"
+              }
+            ]
           }
         }
       },
@@ -2113,11 +2729,6 @@
             "name": "Authorization",
             "value": "Bearer COLLER_LE_TOKEN_ICI",
             "enabled": true
-          },
-          {
-            "name": "Content-Type",
-            "value": "application/json",
-            "enabled": true
           }
         ],
         "queryParams": [],
@@ -2132,10 +2743,35 @@
           "type": "none"
         },
         "body": {
-          "type": "text",
-          "text": {
-            "format": "application/json",
-            "value": "{\n  \"reference\": \"REF-001\",\n  \"libelle\": \"Montage\",\n  \"prix_unitaire_ht\": 2500,\n  \"quantite_stock\": 10\n}"
+          "type": "form",
+          "form": {
+            "isMultipart": false,
+            "fields": [
+              {
+                "enabled": true,
+                "name": "reference",
+                "type": "text",
+                "value": "REF-001"
+              },
+              {
+                "enabled": true,
+                "name": "libelle",
+                "type": "text",
+                "value": "Montage"
+              },
+              {
+                "enabled": true,
+                "name": "prix_unitaire_ht",
+                "type": "text",
+                "value": "2500"
+              },
+              {
+                "enabled": true,
+                "name": "quantite_stock",
+                "type": "text",
+                "value": "10"
+              }
+            ]
           }
         }
       },
@@ -2148,11 +2784,6 @@
             "name": "Authorization",
             "value": "Bearer COLLER_LE_TOKEN_ICI",
             "enabled": true
-          },
-          {
-            "name": "Content-Type",
-            "value": "application/json",
-            "enabled": true
           }
         ],
         "queryParams": [],
@@ -2167,10 +2798,35 @@
           "type": "none"
         },
         "body": {
-          "type": "text",
-          "text": {
-            "format": "application/json",
-            "value": "{\n  \"reference\": \"REF-001\",\n  \"libelle\": \"Montage\",\n  \"prix_unitaire_ht\": 2500,\n  \"quantite_stock\": 10\n}"
+          "type": "form",
+          "form": {
+            "isMultipart": false,
+            "fields": [
+              {
+                "enabled": true,
+                "name": "reference",
+                "type": "text",
+                "value": "REF-001"
+              },
+              {
+                "enabled": true,
+                "name": "libelle",
+                "type": "text",
+                "value": "Montage"
+              },
+              {
+                "enabled": true,
+                "name": "prix_unitaire_ht",
+                "type": "text",
+                "value": "2500"
+              },
+              {
+                "enabled": true,
+                "name": "quantite_stock",
+                "type": "text",
+                "value": "10"
+              }
+            ]
           }
         }
       },
@@ -2260,11 +2916,6 @@
             "name": "Authorization",
             "value": "Bearer COLLER_LE_TOKEN_ICI",
             "enabled": true
-          },
-          {
-            "name": "Content-Type",
-            "value": "application/json",
-            "enabled": true
           }
         ],
         "queryParams": [],
@@ -2273,10 +2924,41 @@
           "type": "none"
         },
         "body": {
-          "type": "text",
-          "text": {
-            "format": "application/json",
-            "value": "{\n  \"piece\": 1,\n  \"fournisseur\": 1,\n  \"prix_achat\": 480,\n  \"date_achat\": \"2026-12-01\",\n  \"quantite\": 2\n}"
+          "type": "form",
+          "form": {
+            "isMultipart": false,
+            "fields": [
+              {
+                "enabled": true,
+                "name": "piece",
+                "type": "text",
+                "value": "1"
+              },
+              {
+                "enabled": true,
+                "name": "fournisseur",
+                "type": "text",
+                "value": "1"
+              },
+              {
+                "enabled": true,
+                "name": "prix_achat",
+                "type": "text",
+                "value": "480"
+              },
+              {
+                "enabled": true,
+                "name": "date_achat",
+                "type": "text",
+                "value": "2026-12-01"
+              },
+              {
+                "enabled": true,
+                "name": "quantite",
+                "type": "text",
+                "value": "2"
+              }
+            ]
           }
         }
       },
@@ -2351,11 +3033,6 @@
             "name": "Authorization",
             "value": "Bearer COLLER_LE_TOKEN_ICI",
             "enabled": true
-          },
-          {
-            "name": "Content-Type",
-            "value": "application/json",
-            "enabled": true
           }
         ],
         "queryParams": [],
@@ -2364,10 +3041,29 @@
           "type": "none"
         },
         "body": {
-          "type": "text",
-          "text": {
-            "format": "application/json",
-            "value": "{\n  \"piece_composee\": 1,\n  \"piece_composant\": 1,\n  \"quantite\": 2\n}"
+          "type": "form",
+          "form": {
+            "isMultipart": false,
+            "fields": [
+              {
+                "enabled": true,
+                "name": "piece_composee",
+                "type": "text",
+                "value": "1"
+              },
+              {
+                "enabled": true,
+                "name": "piece_composant",
+                "type": "text",
+                "value": "1"
+              },
+              {
+                "enabled": true,
+                "name": "quantite",
+                "type": "text",
+                "value": "2"
+              }
+            ]
           }
         }
       },
@@ -2406,11 +3102,6 @@
             "name": "Authorization",
             "value": "Bearer COLLER_LE_TOKEN_ICI",
             "enabled": true
-          },
-          {
-            "name": "Content-Type",
-            "value": "application/json",
-            "enabled": true
           }
         ],
         "queryParams": [],
@@ -2425,10 +3116,29 @@
           "type": "none"
         },
         "body": {
-          "type": "text",
-          "text": {
-            "format": "application/json",
-            "value": "{\n  \"piece_composee\": 1,\n  \"piece_composant\": 1,\n  \"quantite\": 2\n}"
+          "type": "form",
+          "form": {
+            "isMultipart": false,
+            "fields": [
+              {
+                "enabled": true,
+                "name": "piece_composee",
+                "type": "text",
+                "value": "1"
+              },
+              {
+                "enabled": true,
+                "name": "piece_composant",
+                "type": "text",
+                "value": "1"
+              },
+              {
+                "enabled": true,
+                "name": "quantite",
+                "type": "text",
+                "value": "2"
+              }
+            ]
           }
         }
       },
@@ -2441,11 +3151,6 @@
             "name": "Authorization",
             "value": "Bearer COLLER_LE_TOKEN_ICI",
             "enabled": true
-          },
-          {
-            "name": "Content-Type",
-            "value": "application/json",
-            "enabled": true
           }
         ],
         "queryParams": [],
@@ -2460,10 +3165,29 @@
           "type": "none"
         },
         "body": {
-          "type": "text",
-          "text": {
-            "format": "application/json",
-            "value": "{\n  \"piece_composee\": 1,\n  \"piece_composant\": 1,\n  \"quantite\": 2\n}"
+          "type": "form",
+          "form": {
+            "isMultipart": false,
+            "fields": [
+              {
+                "enabled": true,
+                "name": "piece_composee",
+                "type": "text",
+                "value": "1"
+              },
+              {
+                "enabled": true,
+                "name": "piece_composant",
+                "type": "text",
+                "value": "1"
+              },
+              {
+                "enabled": true,
+                "name": "quantite",
+                "type": "text",
+                "value": "2"
+              }
+            ]
           }
         }
       },
@@ -2543,11 +3267,6 @@
             "name": "Authorization",
             "value": "Bearer COLLER_LE_TOKEN_ICI",
             "enabled": true
-          },
-          {
-            "name": "Content-Type",
-            "value": "application/json",
-            "enabled": true
           }
         ],
         "queryParams": [],
@@ -2556,10 +3275,47 @@
           "type": "none"
         },
         "body": {
-          "type": "text",
-          "text": {
-            "format": "application/json",
-            "value": "{\n  \"code\": \"F01\",\n  \"designation\": \"Boîte de thon\",\n  \"numero_modele\": \"XR-200B\",\n  \"date_fabrication\": \"2018-06-15\",\n  \"etat\": \"en_service\",\n  \"ligne\": 1\n}"
+          "type": "form",
+          "form": {
+            "isMultipart": false,
+            "fields": [
+              {
+                "enabled": true,
+                "name": "code",
+                "type": "text",
+                "value": "F01"
+              },
+              {
+                "enabled": true,
+                "name": "designation",
+                "type": "text",
+                "value": "Boîte de thon"
+              },
+              {
+                "enabled": true,
+                "name": "numero_modele",
+                "type": "text",
+                "value": "XR-200B"
+              },
+              {
+                "enabled": true,
+                "name": "date_fabrication",
+                "type": "text",
+                "value": "2018-06-15"
+              },
+              {
+                "enabled": true,
+                "name": "etat",
+                "type": "text",
+                "value": "en_service"
+              },
+              {
+                "enabled": true,
+                "name": "ligne",
+                "type": "text",
+                "value": "1"
+              }
+            ]
           }
         }
       },
@@ -2598,11 +3354,6 @@
             "name": "Authorization",
             "value": "Bearer COLLER_LE_TOKEN_ICI",
             "enabled": true
-          },
-          {
-            "name": "Content-Type",
-            "value": "application/json",
-            "enabled": true
           }
         ],
         "queryParams": [],
@@ -2617,10 +3368,47 @@
           "type": "none"
         },
         "body": {
-          "type": "text",
-          "text": {
-            "format": "application/json",
-            "value": "{\n  \"code\": \"F01\",\n  \"designation\": \"Boîte de thon\",\n  \"numero_modele\": \"XR-200B\",\n  \"date_fabrication\": \"2018-06-15\",\n  \"etat\": \"en_service\",\n  \"ligne\": 1\n}"
+          "type": "form",
+          "form": {
+            "isMultipart": false,
+            "fields": [
+              {
+                "enabled": true,
+                "name": "code",
+                "type": "text",
+                "value": "F01"
+              },
+              {
+                "enabled": true,
+                "name": "designation",
+                "type": "text",
+                "value": "Boîte de thon"
+              },
+              {
+                "enabled": true,
+                "name": "numero_modele",
+                "type": "text",
+                "value": "XR-200B"
+              },
+              {
+                "enabled": true,
+                "name": "date_fabrication",
+                "type": "text",
+                "value": "2018-06-15"
+              },
+              {
+                "enabled": true,
+                "name": "etat",
+                "type": "text",
+                "value": "en_service"
+              },
+              {
+                "enabled": true,
+                "name": "ligne",
+                "type": "text",
+                "value": "1"
+              }
+            ]
           }
         }
       },
@@ -2633,11 +3421,6 @@
             "name": "Authorization",
             "value": "Bearer COLLER_LE_TOKEN_ICI",
             "enabled": true
-          },
-          {
-            "name": "Content-Type",
-            "value": "application/json",
-            "enabled": true
           }
         ],
         "queryParams": [],
@@ -2652,10 +3435,47 @@
           "type": "none"
         },
         "body": {
-          "type": "text",
-          "text": {
-            "format": "application/json",
-            "value": "{\n  \"code\": \"F01\",\n  \"designation\": \"Boîte de thon\",\n  \"numero_modele\": \"XR-200B\",\n  \"date_fabrication\": \"2018-06-15\",\n  \"etat\": \"en_service\",\n  \"ligne\": 1\n}"
+          "type": "form",
+          "form": {
+            "isMultipart": false,
+            "fields": [
+              {
+                "enabled": true,
+                "name": "code",
+                "type": "text",
+                "value": "F01"
+              },
+              {
+                "enabled": true,
+                "name": "designation",
+                "type": "text",
+                "value": "Boîte de thon"
+              },
+              {
+                "enabled": true,
+                "name": "numero_modele",
+                "type": "text",
+                "value": "XR-200B"
+              },
+              {
+                "enabled": true,
+                "name": "date_fabrication",
+                "type": "text",
+                "value": "2018-06-15"
+              },
+              {
+                "enabled": true,
+                "name": "etat",
+                "type": "text",
+                "value": "en_service"
+              },
+              {
+                "enabled": true,
+                "name": "ligne",
+                "type": "text",
+                "value": "1"
+              }
+            ]
           }
         }
       },
@@ -2745,11 +3565,6 @@
             "name": "Authorization",
             "value": "Bearer COLLER_LE_TOKEN_ICI",
             "enabled": true
-          },
-          {
-            "name": "Content-Type",
-            "value": "application/json",
-            "enabled": true
           }
         ],
         "queryParams": [],
@@ -2758,10 +3573,53 @@
           "type": "none"
         },
         "body": {
-          "type": "text",
-          "text": {
-            "format": "application/json",
-            "value": "{\n  \"machine\": 1,\n  \"debut\": \"2026-12-01T08:30:00Z\",\n  \"duree\": 90,\n  \"operateurs\": [\n    1\n  ],\n  \"etat_constate\": \"en_service\",\n  \"pieces_consommees\": [\n    {\n      \"piece\": 1,\n      \"quantite\": 2\n    }\n  ]\n}"
+          "type": "form",
+          "form": {
+            "isMultipart": false,
+            "fields": [
+              {
+                "enabled": true,
+                "name": "machine",
+                "type": "text",
+                "value": "1"
+              },
+              {
+                "enabled": true,
+                "name": "debut",
+                "type": "text",
+                "value": "2026-12-01T08:30:00Z"
+              },
+              {
+                "enabled": true,
+                "name": "duree",
+                "type": "text",
+                "value": "90"
+              },
+              {
+                "enabled": true,
+                "name": "operateurs",
+                "type": "text",
+                "value": "1"
+              },
+              {
+                "enabled": true,
+                "name": "etat_constate",
+                "type": "text",
+                "value": "en_service"
+              },
+              {
+                "enabled": true,
+                "name": "pieces_consommees[0]piece",
+                "type": "text",
+                "value": "1"
+              },
+              {
+                "enabled": true,
+                "name": "pieces_consommees[0]quantite",
+                "type": "text",
+                "value": "2"
+              }
+            ]
           }
         }
       },
@@ -2800,11 +3658,6 @@
             "name": "Authorization",
             "value": "Bearer COLLER_LE_TOKEN_ICI",
             "enabled": true
-          },
-          {
-            "name": "Content-Type",
-            "value": "application/json",
-            "enabled": true
           }
         ],
         "queryParams": [],
@@ -2819,10 +3672,53 @@
           "type": "none"
         },
         "body": {
-          "type": "text",
-          "text": {
-            "format": "application/json",
-            "value": "{\n  \"machine\": 1,\n  \"debut\": \"2026-12-01T08:30:00Z\",\n  \"duree\": 90,\n  \"operateurs\": [\n    1\n  ],\n  \"etat_constate\": \"en_service\",\n  \"pieces_consommees\": [\n    {\n      \"piece\": 1,\n      \"quantite\": 2\n    }\n  ]\n}"
+          "type": "form",
+          "form": {
+            "isMultipart": false,
+            "fields": [
+              {
+                "enabled": true,
+                "name": "machine",
+                "type": "text",
+                "value": "1"
+              },
+              {
+                "enabled": true,
+                "name": "debut",
+                "type": "text",
+                "value": "2026-12-01T08:30:00Z"
+              },
+              {
+                "enabled": true,
+                "name": "duree",
+                "type": "text",
+                "value": "90"
+              },
+              {
+                "enabled": true,
+                "name": "operateurs",
+                "type": "text",
+                "value": "1"
+              },
+              {
+                "enabled": true,
+                "name": "etat_constate",
+                "type": "text",
+                "value": "en_service"
+              },
+              {
+                "enabled": true,
+                "name": "pieces_consommees[0]piece",
+                "type": "text",
+                "value": "1"
+              },
+              {
+                "enabled": true,
+                "name": "pieces_consommees[0]quantite",
+                "type": "text",
+                "value": "2"
+              }
+            ]
           }
         }
       },
@@ -2835,11 +3731,6 @@
             "name": "Authorization",
             "value": "Bearer COLLER_LE_TOKEN_ICI",
             "enabled": true
-          },
-          {
-            "name": "Content-Type",
-            "value": "application/json",
-            "enabled": true
           }
         ],
         "queryParams": [],
@@ -2854,10 +3745,53 @@
           "type": "none"
         },
         "body": {
-          "type": "text",
-          "text": {
-            "format": "application/json",
-            "value": "{\n  \"machine\": 1,\n  \"debut\": \"2026-12-01T08:30:00Z\",\n  \"duree\": 90,\n  \"operateurs\": [\n    1\n  ],\n  \"etat_constate\": \"en_service\",\n  \"pieces_consommees\": [\n    {\n      \"piece\": 1,\n      \"quantite\": 2\n    }\n  ]\n}"
+          "type": "form",
+          "form": {
+            "isMultipart": false,
+            "fields": [
+              {
+                "enabled": true,
+                "name": "machine",
+                "type": "text",
+                "value": "1"
+              },
+              {
+                "enabled": true,
+                "name": "debut",
+                "type": "text",
+                "value": "2026-12-01T08:30:00Z"
+              },
+              {
+                "enabled": true,
+                "name": "duree",
+                "type": "text",
+                "value": "90"
+              },
+              {
+                "enabled": true,
+                "name": "operateurs",
+                "type": "text",
+                "value": "1"
+              },
+              {
+                "enabled": true,
+                "name": "etat_constate",
+                "type": "text",
+                "value": "en_service"
+              },
+              {
+                "enabled": true,
+                "name": "pieces_consommees[0]piece",
+                "type": "text",
+                "value": "1"
+              },
+              {
+                "enabled": true,
+                "name": "pieces_consommees[0]quantite",
+                "type": "text",
+                "value": "2"
+              }
+            ]
           }
         }
       }
