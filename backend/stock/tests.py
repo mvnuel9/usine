@@ -101,10 +101,10 @@ class StockTests(APITestCase):
     # vérifie le signalement des pièces en rupture (champ et filtre)
     def test_rupture(self):
         self.login('op@x.com')
-        pieces = {p['reference']: p for p in self.client.get('/api/pieces/').data}
+        pieces = {p['reference']: p for p in self.client.get('/api/pieces/').data['results']}
         self.assertTrue(pieces['P2']['en_rupture'])
         self.assertFalse(pieces['P1']['en_rupture'])
-        refs = lambda q: sorted(p['reference'] for p in self.client.get('/api/pieces/' + q).data)
+        refs = lambda q: sorted(p['reference'] for p in self.client.get('/api/pieces/' + q).data['results'])
         self.assertEqual(refs('?rupture=true'), ['P2'])
         self.assertEqual(refs('?rupture=false'), ['P1', 'P3'])
         self.assertEqual(self.client.get('/api/pieces/?rupture=peut-etre').status_code, 400)
@@ -114,7 +114,7 @@ class StockTests(APITestCase):
         self.login('g@x.com')
         self.client.post('/api/achats/', self.achat_data(piece=self.p1, fournisseur=self.f1, date='2026-11-01'))
         self.client.post('/api/achats/', self.achat_data(piece=self.p3, fournisseur=self.f2, date='2026-12-01'))
-        n = lambda q: len(self.client.get('/api/achats/' + q).data)
+        n = lambda q: self.client.get('/api/achats/' + q).data['count']
         self.assertEqual(n(''), 2)
         self.assertEqual(n(f'?piece={self.p1.id}'), 1)
         self.assertEqual(n(f'?fournisseur={self.f2.id}'), 1)
@@ -142,7 +142,7 @@ class StockTests(APITestCase):
         self.assertEqual(self.compose(self.p1, self.p2, 0).status_code, 400)
         self.login('op@x.com')
         r = self.client.get(f'/api/nomenclature/?piece={self.p1.id}')
-        self.assertEqual([x['quantite'] for x in r.data], [4])
+        self.assertEqual([x['quantite'] for x in r.data['results']], [4])
 
     # vérifie qu'une pièce ne peut pas se contenir elle-même, directement ou en passant par d'autres pièces
     def test_nomenclature_refuses_loops(self):

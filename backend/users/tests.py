@@ -68,3 +68,15 @@ class AuthTests(APITestCase):
         r = self.client.post('/api/auth/password/', {
             'old_password': PWD, 'new_password': 'Another-pass-456'})
         self.assertEqual(r.status_code, 204)
+
+    # vérifie que les listes sont paginées, avec une taille de page personnalisable mais plafonnée
+    def test_lists_are_paginated(self):
+        for i in range(25):
+            User.objects.create_user(f'u{i}@x.com', f'u{i}', PWD)
+        self.login('a@x.com')
+        r = self.client.get('/api/users/')
+        self.assertEqual(r.data['count'], 27)
+        self.assertEqual(len(r.data['results']), 20)
+        self.assertIsNotNone(r.data['next'])
+        self.assertEqual(len(self.client.get('/api/users/?page_size=5').data['results']), 5)
+        self.assertEqual(len(self.client.get('/api/users/?page_size=1000').data['results']), 27)

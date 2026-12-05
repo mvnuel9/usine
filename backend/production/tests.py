@@ -111,7 +111,7 @@ class ProductionTests(APITestCase):
     def test_history_filters(self):
         self.make_lot('op1@x.com', numero='L1', date='2026-11-01')
         self.make_lot('op1@x.com', numero='L2', date='2026-12-01', ligne=self.l2)
-        nums = lambda q: sorted(x['numero'] for x in self.client.get('/api/lots/' + q).data)
+        nums = lambda q: sorted(x['numero'] for x in self.client.get('/api/lots/' + q).data['results'])
         self.assertEqual(nums(''), ['L1', 'L2'])
         self.assertEqual(nums('?date_debut=2026-11-15'), ['L2'])
         self.assertEqual(nums('?date_fin=2026-11-15'), ['L1'])

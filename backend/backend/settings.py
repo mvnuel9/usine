@@ -11,23 +11,40 @@ https://docs.djangoproject.com/en/6.1/ref/settings/
 """
 
 # importe timedelta pour exprimer des durées (utilisé pour la durée de vie des tokens)
+# importe os pour lire les variables d'environnement
+import os
 from datetime import timedelta
 from pathlib import Path
 
+# importe load_dotenv pour charger le fichier .env
+from dotenv import load_dotenv
+# importe ImproperlyConfigured, l'erreur Django pour une configuration incomplète
+from django.core.exceptions import ImproperlyConfigured
+
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
+
+# charge les variables du fichier .env (à côté de manage.py) dans l'environnement
+load_dotenv(BASE_DIR / '.env')
 
 
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/
 
-# SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-u_if-0tsk_3e!(^$ksyzu*=l1ug@l4*68#l90l^2-+^hc=ogd+'
+# POURQUOI : la clé secrète signe les tokens et les sessions ; si elle était dans le code et poussée sur GitHub, n'importe qui pourrait fabriquer de faux tokens. On la lit donc dans le fichier .env, qui n'est jamais poussé
+# lit la clé secrète dans l'environnement
+SECRET_KEY = os.environ.get('SECRET_KEY')
+# POURQUOI : plutôt que de démarrer avec une clé par défaut connue de tous, on refuse de démarrer si elle manque
+# si la clé est absente, arrête le démarrage avec un message clair
+if not SECRET_KEY:
+    raise ImproperlyConfigured("SECRET_KEY manquante : copiez .env.example en .env et remplissez-la.")
 
-# SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+# POURQUOI : DEBUG=True affiche les détails des erreurs (code, variables) à tout visiteur ; il doit valoir False en production, donc il est faux par défaut et on l'active explicitement dans .env en développement
+# lit DEBUG dans l'environnement : vrai seulement si la valeur est "true", "1" ou "yes"
+DEBUG = os.environ.get('DEBUG', 'False').lower() in ('true', '1', 'yes')
 
-ALLOWED_HOSTS = []
+# lit la liste des hôtes autorisés dans l'environnement, séparés par des virgules
+ALLOWED_HOSTS = [h.strip() for h in os.environ.get('ALLOWED_HOSTS', '').split(',') if h.strip()]
 
 
 # Application definition
@@ -43,6 +60,8 @@ INSTALLED_APPS = [
     # ajoute DRF (pour créer l'API) et simplejwt (pour les tokens de connexion) aux applications
     'rest_framework',
     'rest_framework_simplejwt',
+    # ajoute django-cors-headers, qui autorise le frontend (un autre port) à appeler l'API
+    'corsheaders',
 
     'users',
     'atelier',
@@ -58,6 +77,8 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
+    # POURQUOI : le middleware CORS doit passer avant CommonMiddleware pour pouvoir ajouter ses en-têtes à toutes les réponses
+    'corsheaders.middleware.CorsMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
@@ -106,12 +127,18 @@ REST_FRAMEWORK = {
     'DEFAULT_AUTHENTICATION_CLASSES': (
         'rest_framework_simplejwt.authentication.JWTAuthentication',
     ),
+    # dit que toutes les listes sont découpées en pages
+    'DEFAULT_PAGINATION_CLASS': 'backend.pagination.StandardPagination',
     # dit que, par défaut, toute vue exige d'être connecté
     # POURQUOI : l'API est fermée par défaut ; une vue ne devient publique que si on le décide explicitement, donc un oubli ne crée pas de faille
     'DEFAULT_PERMISSION_CLASSES': (
         'rest_framework.permissions.IsAuthenticated',
     ),
 }
+
+# POURQUOI : le navigateur bloque par défaut les appels d'un site (le frontend sur localhost:5173) vers un autre (l'API sur localhost:8000) ; on liste explicitement les sites autorisés plutôt que de tout autoriser
+# lit la liste des adresses de frontend autorisées dans l'environnement, séparées par des virgules
+CORS_ALLOWED_ORIGINS = [o.strip() for o in os.environ.get('CORS_ALLOWED_ORIGINS', '').split(',') if o.strip()]
 
 # configure les tokens JWT
 SIMPLE_JWT = {

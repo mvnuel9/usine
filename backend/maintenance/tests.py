@@ -115,7 +115,7 @@ class MaintenanceTests(APITestCase):
         self.make('op1@x.com', etat_constate='a_retirer')
         self.m1.refresh_from_db()
         self.assertEqual(self.m1.etat, 'a_retirer')
-        self.assertEqual([m['code'] for m in self.client.get('/api/machines/?etat=a_retirer').data], ['MA1'])
+        self.assertEqual([m['code'] for m in self.client.get('/api/machines/?etat=a_retirer').data['results']], ['MA1'])
         self.assertEqual(self.client.get('/api/machines/?etat=bof').status_code, 400)
 
     # vérifie qu'un stock insuffisant refuse toute la maintenance et ne change aucun stock (annulation complète)
@@ -161,7 +161,7 @@ class MaintenanceTests(APITestCase):
     def test_filters(self):
         self.make('op1@x.com', machine=self.m1, debut='2026-11-01T10:00:00Z')
         self.make('op1@x.com', machine=self.m2, debut='2026-12-01T10:00:00Z')
-        n = lambda q: len(self.client.get('/api/maintenances/' + q).data)
+        n = lambda q: self.client.get('/api/maintenances/' + q).data['count']
         self.assertEqual(n(''), 2)
         self.assertEqual(n(f'?machine={self.m1.id}'), 1)
         self.assertEqual(n(f'?ligne={self.l2.id}'), 1)
