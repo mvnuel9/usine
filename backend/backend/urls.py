@@ -29,4 +29,6 @@ urlpatterns = [
     path('api/', include('production.urls')),
     # dit que toutes les routes de l'app stock commencent aussi par /api/
     path('api/', include('stock.urls')),
+    # dit que toutes les routes de l'app maintenance commencent aussi par /api/
+    path('api/', include('maintenance.urls')),
 ]

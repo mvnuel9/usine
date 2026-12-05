@@ -52,6 +52,8 @@ INSTALLED_APPS = [
     'production',
     # ajoute l'application stock (pièces, fournisseurs, achats, nomenclature)
     'stock',
+    # ajoute l'application maintenance (machines, maintenances, pièces consommées)
+    'maintenance',
 ]
 
 MIDDLEWARE = [
