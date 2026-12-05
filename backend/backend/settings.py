@@ -48,6 +48,10 @@ INSTALLED_APPS = [
     'atelier',
     # ajoute l'application equipe (équipes et opérateurs)
     'equipe',
+    # ajoute l'application production (produits, lots, incidents)
+    'production',
+    # ajoute l'application stock (pièces, fournisseurs, achats, nomenclature)
+    'stock',
 ]
 
 MIDDLEWARE = [
