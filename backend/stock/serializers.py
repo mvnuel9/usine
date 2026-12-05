@@ -32,7 +32,8 @@ class PieceSerializer(serializers.ModelSerializer):
         fields = ['id', 'reference', 'libelle', 'prix_unitaire_ht', 'quantite_stock', 'en_rupture']
 
     # crée la méthode qui calcule le champ en_rupture
-    def get_en_rupture(self, obj):
+    # POURQUOI : l'indication de type (-> bool) dit à la documentation que ce champ est un booléen ; sans elle, il serait présenté comme du texte
+    def get_en_rupture(self, obj) -> bool:
         # renvoie vrai si le stock est à 0
         return obj.quantite_stock == 0
 

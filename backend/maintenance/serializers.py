@@ -27,7 +27,8 @@ class MachineSerializer(serializers.ModelSerializer):
         fields = ['id', 'code', 'designation', 'numero_modele', 'date_fabrication', 'age_annees', 'etat', 'ligne']
 
     # crée la méthode qui calcule le champ age_annees
-    def get_age_annees(self, obj):
+    # POURQUOI : l'indication de type (-> int) dit à la documentation que ce champ est un entier ; sans elle, il serait présenté comme du texte
+    def get_age_annees(self, obj) -> int:
         # récupère la date du jour et la date de fabrication
         aujourdhui, fab = date.today(), obj.date_fabrication
         # renvoie le nombre d'années complètes écoulées (on retire 1 si l'anniversaire n'est pas encore passé cette année)
