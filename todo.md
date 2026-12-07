@@ -44,23 +44,4 @@
 - [ ] Routes protégées selon le rôle
 - [ ] Écrans de gestion de l'usine
 
-## Livrables du sujet
-- [ ] Description textuelle (fonctionnelle) du projet
-- [ ] Diagramme de cas d'utilisation global
-- [ ] Diagramme de cas d'utilisation spécifique
-- [ ] Scénario textuel du cas d'utilisation
-- [ ] Diagramme de séquence
-- [ ] Diagramme de classes
 
-## Incohérences des diagrammes de cas d'utilisation (à corriger dans les diagrammes)
-- [ ] Global : l'admin et la « Gestion des comptes » n'apparaissent pas
-- [ ] Global : « Responsable » est le seul acteur de la production, mais le diagramme Production met l'Opérateur
-- [ ] Global : « Gestionnaire des stocks » absent, alors qu'il est l'acteur des approvisionnements
-- [ ] Incidents : l'acteur « Employé » n'existe pas, utiliser « Opérateur »
-- [ ] Incidents : « Maintenir du lot de Production » n'a pas de sens (mettre « Rattacher au lot » ?)
-- [ ] Incidents : « Décrire l'incident » demande un champ description absent de l'énoncé
-- [ ] Incidents : le diagramme Production fait déclarer l'incident par l'opérateur, celui des incidents par le responsable d'atelier
-- [ ] Approvisionnement : la flèche « extend » de « Signaler les pièces en rupture » est dans le mauvais sens
-- [ ] Approvisionnement : « Afficher la création d'exemplaires de pièces » est confus (nomenclature ?)
-- [ ] Ateliers : le cas « Gestion des ateliers » est dessiné comme un cas de plus au lieu d'un titre
-- [ ] Ateliers : l'énoncé ne dit rien sur les machines, absentes de tous les diagrammes
