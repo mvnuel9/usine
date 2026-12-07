@@ -3,6 +3,7 @@
 .agents
 *.md
 !todo.md
+!README.md
 pucette/
 venv/
 env/
