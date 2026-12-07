@@ -15,6 +15,8 @@ https://docs.djangoproject.com/en/6.1/ref/settings/
 import os
 from datetime import timedelta
 from pathlib import Path
+# importe urlparse et unquote pour découper l'adresse DATABASE_URL
+from urllib.parse import unquote, urlparse
 
 # importe load_dotenv pour charger le fichier .env
 from dotenv import load_dotenv
@@ -110,12 +112,44 @@ WSGI_APPLICATION = 'backend.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/6.1/ref/settings/#databases
 
-DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+# POURQUOI : une seule variable DATABASE_URL (format postgres://utilisateur:mot_de_passe@hôte:port/base) suffit pour changer de base sans toucher au code ;
+# on la lit nous-mêmes avec urlparse plutôt que d'ajouter une dépendance comme dj-database-url
+# lit l'adresse de la base de données externe dans l'environnement (vide si elle n'est pas définie)
+DATABASE_URL = os.getenv('DATABASE_URL', '').strip()
+
+# si une adresse de base externe est donnée, configure PostgreSQL avec ses morceaux
+if DATABASE_URL:
+    # découpe l'adresse en schéma, utilisateur, mot de passe, hôte, port et nom de base
+    url = urlparse(DATABASE_URL)
+    # refuse tout autre type de base que PostgreSQL, pour avoir une erreur claire au démarrage
+    if url.scheme not in ('postgres', 'postgresql'):
+        raise ImproperlyConfigured("DATABASE_URL doit commencer par postgres:// ou postgresql://")
+    DATABASES = {
+        'default': {
+            # dit à Django d'utiliser le pilote PostgreSQL (psycopg2, déjà dans requirements.txt)
+            'ENGINE': 'django.db.backends.postgresql',
+            # prend le nom de la base dans le chemin de l'adresse, sans le / du début
+            'NAME': url.path.lstrip('/'),
+            # POURQUOI : unquote décode les caractères spéciaux écrits en %XX dans l'adresse (ex. un @ dans le mot de passe s'écrit %40)
+            # prend l'utilisateur et le mot de passe de l'adresse
+            'USER': unquote(url.username or ''),
+            'PASSWORD': unquote(url.password or ''),
+            # prend l'hôte et le port de l'adresse (5432 si le port n'est pas écrit)
+            'HOST': url.hostname or '',
+            'PORT': url.port or 5432,
+            # POURQUOI : garder la connexion ouverte 60 secondes évite de se reconnecter à PostgreSQL à chaque requête
+            # garde chaque connexion ouverte 60 secondes pour la réutiliser
+            'CONN_MAX_AGE': 60,
+        }
     }
-}
+# sinon, garde la base SQLite locale (pratique en développement et pour les tests)
+else:
+    DATABASES = {
+        'default': {
+            'ENGINE': 'django.db.backends.sqlite3',
+            'NAME': BASE_DIR / 'db.sqlite3',
+        }
+    }
 
 
 # dit à Django d'utiliser notre table users.User à la place de l'utilisateur par défaut
