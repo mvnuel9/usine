@@ -10,22 +10,43 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/6.1/ref/settings/
 """
 
+# importe timedelta pour exprimer des durées (utilisé pour la durée de vie des tokens)
+# importe os pour lire les variables d'environnement
+import os
+from datetime import timedelta
 from pathlib import Path
+# importe urlparse et unquote pour découper l'adresse DATABASE_URL
+from urllib.parse import unquote, urlparse
+
+# importe load_dotenv pour charger le fichier .env
+from dotenv import load_dotenv
+# importe ImproperlyConfigured, l'erreur Django pour une configuration incomplète
+from django.core.exceptions import ImproperlyConfigured
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
+
+# charge les variables du fichier .env (à côté de manage.py) dans l'environnement
+load_dotenv(BASE_DIR / '.env')
 
 
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/
 
-# SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-u_if-0tsk_3e!(^$ksyzu*=l1ug@l4*68#l90l^2-+^hc=ogd+'
+# POURQUOI : la clé secrète signe les tokens et les sessions ; si elle était dans le code et poussée sur GitHub, n'importe qui pourrait fabriquer de faux tokens. On la lit donc dans le fichier .env, qui n'est jamais poussé
+# lit la clé secrète dans l'environnement
+SECRET_KEY = os.environ.get('SECRET_KEY')
+# POURQUOI : plutôt que de démarrer avec une clé par défaut connue de tous, on refuse de démarrer si elle manque
+# si la clé est absente, arrête le démarrage avec un message clair
+if not SECRET_KEY:
+    raise ImproperlyConfigured("SECRET_KEY manquante : copiez .env.example en .env et remplissez-la.")
 
-# SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+# POURQUOI : DEBUG=True affiche les détails des erreurs (code, variables) à tout visiteur ; il doit valoir False en production, donc il est faux par défaut et on l'active explicitement dans .env en développement
+# lit DEBUG dans l'environnement : vrai seulement si la valeur est "true", "1" ou "yes"
+DEBUG = os.environ.get('DEBUG', 'False').lower() in ('true', '1', 'yes')
 
-ALLOWED_HOSTS = []
+# lit la liste des hôtes autorisés dans l'environnement, séparés par des virgules
+ALLOWED_HOSTS = [h.strip() for h in os.environ.get('ALLOWED_HOSTS', '').split(',') if h.strip()]
 
 
 # Application definition
@@ -37,10 +58,29 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+
+    # ajoute DRF (pour créer l'API) et simplejwt (pour les tokens de connexion) aux applications
+    'rest_framework',
+    'rest_framework_simplejwt',
+    # ajoute django-cors-headers, qui autorise le frontend (un autre port) à appeler l'API
+    'corsheaders',
+
+    'users',
+    'atelier',
+    # ajoute l'application equipe (équipes et opérateurs)
+    'equipe',
+    # ajoute l'application production (produits, lots, incidents)
+    'production',
+    # ajoute l'application stock (pièces, fournisseurs, achats, nomenclature)
+    'stock',
+    # ajoute l'application maintenance (machines, maintenances, pièces consommées)
+    'maintenance',
 ]
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
+    # POURQUOI : le middleware CORS doit passer avant CommonMiddleware pour pouvoir ajouter ses en-têtes à toutes les réponses
+    'corsheaders.middleware.CorsMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
@@ -72,11 +112,75 @@ WSGI_APPLICATION = 'backend.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/6.1/ref/settings/#databases
 
-DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+# POURQUOI : une seule variable DATABASE_URL (format postgres://utilisateur:mot_de_passe@hôte:port/base) suffit pour changer de base sans toucher au code ;
+# on la lit nous-mêmes avec urlparse plutôt que d'ajouter une dépendance comme dj-database-url
+# lit l'adresse de la base de données externe dans l'environnement (vide si elle n'est pas définie)
+DATABASE_URL = os.getenv('DATABASE_URL', '').strip()
+
+# si une adresse de base externe est donnée, configure PostgreSQL avec ses morceaux
+if DATABASE_URL:
+    # découpe l'adresse en schéma, utilisateur, mot de passe, hôte, port et nom de base
+    url = urlparse(DATABASE_URL)
+    # refuse tout autre type de base que PostgreSQL, pour avoir une erreur claire au démarrage
+    if url.scheme not in ('postgres', 'postgresql'):
+        raise ImproperlyConfigured("DATABASE_URL doit commencer par postgres:// ou postgresql://")
+    DATABASES = {
+        'default': {
+            # dit à Django d'utiliser le pilote PostgreSQL (psycopg2, déjà dans requirements.txt)
+            'ENGINE': 'django.db.backends.postgresql',
+            # prend le nom de la base dans le chemin de l'adresse, sans le / du début
+            'NAME': url.path.lstrip('/'),
+            # POURQUOI : unquote décode les caractères spéciaux écrits en %XX dans l'adresse (ex. un @ dans le mot de passe s'écrit %40)
+            # prend l'utilisateur et le mot de passe de l'adresse
+            'USER': unquote(url.username or ''),
+            'PASSWORD': unquote(url.password or ''),
+            # prend l'hôte et le port de l'adresse (5432 si le port n'est pas écrit)
+            'HOST': url.hostname or '',
+            'PORT': url.port or 5432,
+            # POURQUOI : garder la connexion ouverte 60 secondes évite de se reconnecter à PostgreSQL à chaque requête
+            # garde chaque connexion ouverte 60 secondes pour la réutiliser
+            'CONN_MAX_AGE': 60,
+        }
     }
+# sinon, garde la base SQLite locale (pratique en développement et pour les tests)
+else:
+    DATABASES = {
+        'default': {
+            'ENGINE': 'django.db.backends.sqlite3',
+            'NAME': BASE_DIR / 'db.sqlite3',
+        }
+    }
+
+
+# dit à Django d'utiliser notre table users.User à la place de l'utilisateur par défaut
+AUTH_USER_MODEL = 'users.User'
+
+# configure DRF
+REST_FRAMEWORK = {
+    # dit que l'identification se fait par token JWT
+    'DEFAULT_AUTHENTICATION_CLASSES': (
+        'rest_framework_simplejwt.authentication.JWTAuthentication',
+    ),
+    # dit que toutes les listes sont découpées en pages
+    'DEFAULT_PAGINATION_CLASS': 'backend.pagination.StandardPagination',
+    # dit que, par défaut, toute vue exige d'être connecté
+    # POURQUOI : l'API est fermée par défaut ; une vue ne devient publique que si on le décide explicitement, donc un oubli ne crée pas de faille
+    'DEFAULT_PERMISSION_CLASSES': (
+        'rest_framework.permissions.IsAuthenticated',
+    ),
+}
+
+# POURQUOI : le navigateur bloque par défaut les appels d'un site (le frontend sur localhost:5173) vers un autre (l'API sur localhost:8000) ; on liste explicitement les sites autorisés plutôt que de tout autoriser
+# lit la liste des adresses de frontend autorisées dans l'environnement, séparées par des virgules
+CORS_ALLOWED_ORIGINS = [o.strip() for o in os.environ.get('CORS_ALLOWED_ORIGINS', '').split(',') if o.strip()]
+
+# configure les tokens JWT
+SIMPLE_JWT = {
+    # dit que le token d'accès expire au bout de 30 minutes
+    # POURQUOI : un token court limite les dégâts s'il est volé ; le token de renouvellement évite de se reconnecter toutes les 30 minutes
+    'ACCESS_TOKEN_LIFETIME': timedelta(minutes=30),
+    # dit que le token de renouvellement expire au bout de 7 jours
+    'REFRESH_TOKEN_LIFETIME': timedelta(days=7),
 }
 
 
@@ -102,7 +206,8 @@ AUTH_PASSWORD_VALIDATORS = [
 # Internationalization
 # https://docs.djangoproject.com/en/6.1/topics/i18n/
 
-LANGUAGE_CODE = 'en-us'
+# dit que la langue du projet est le français
+LANGUAGE_CODE = 'fr-fr'
 
 TIME_ZONE = 'UTC'
 
